@@ -1,7 +1,7 @@
 import lmstudio as lms
 
 
-model = lms.llm('qwen/qwen2.5-coder-14b')
+model = lms.llm('qwen2.5-14b-instruct')
 
 def reform(query, today):
     search_prompt = (

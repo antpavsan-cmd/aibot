@@ -21,9 +21,28 @@ bot = t(TOKEN)
 
 
 ai_client = AsyncOpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
-MODEL_NAME = "qwen/qwen2.5-coder-14b" 
+MODEL_NAME = "qwen2.5-14b-instruct" 
 
 memory = "memory.json"
+
+tools = [{
+	"type": "function",
+	"function": {
+		"name": "web_search",
+		"description": "Ищет актуальную информацию в интернете. Используй, когда нужны свежие данные или информация, которой может не быть в твоих знаниях.",
+		"parameters": {
+			"type": "object",
+			"properties": {
+				"query": {
+					"type": "string",
+					"description": "Поисковый запрос"
+				}
+			},
+			"required": ["query"]
+		}
+	}
+}]
+
 
 async def read_voice_file():
     async with aiofiles.open('output.ogg', 'rb') as voice:
@@ -58,6 +77,14 @@ async def load_or_create_chat():
 - Учитывай контекст сообщения, с которым связано изображение.
 - Не выдумывай визуальные детали, отсутствующие в описании.
 - Если описание не содержит достаточно информации для ответа, прямо сообщи об этом.
+
+Ты можешь использовать доступные инструменты.
+
+Если для ответа требуется актуальная информация из интернета:
+- Вызывай инструмент web_search самостоятельно.
+- Не показывай пользователю JSON вызова инструмента.
+- Не проси разрешения на поиск, если пользователь уже задал вопрос, требующий актуальной информации.
+- После получения результатов инструмента сформируй ответ на их основе.
 
 Общие правила:
 - Отвечай на языке пользователя.
@@ -110,7 +137,7 @@ async def summarize3000(summary, chatobj):
     )
 
     aisum = ""
-    async for chunk in streamfrom([{"role": "user", "content": prompt}]):
+    async for chunk in streamfrom([{"role": "user", "content": prompt}], allow_tools=False):
         aisum += chunk
     return aisum
 
@@ -121,19 +148,126 @@ async def conchecker(limit, summary, chat):
         chat = [{"role": "system", "content": f"ты ассистент в телеграм боте, вот краткая сводка прошлых бесед {summary}"}]
     return chat, summary
 
-async def streamfrom(messages_list):
+async def streamfrom(messages_list, allow_tools=True):
+    messages = list(messages_list)
+    tool_rounds = 0
+
     try:
-        stream = await ai_client.chat.completions.create(
-            model=MODEL_NAME,
-            messages=messages_list,
-            stream=True
-        )
-        async for chunk in stream:
-            fragment = chunk.choices[0].delta.content
-            if fragment:
-                yield str(fragment)
-    except Exception as e:
-        print(f"Ошибка стриминга: {e}")
+        while True:
+            request = {
+                "model": MODEL_NAME,
+                "messages": messages,
+                "stream": True
+            }
+
+            if allow_tools and tool_rounds < 5:
+                request["tools"] = tools
+                request["tool_choice"] = "auto"
+
+            stream = await ai_client.chat.completions.create(**request)
+
+            tool_calls = {}
+            full_response = ""
+
+            async for chunk in stream:
+                delta = chunk.choices[0].delta
+
+                if getattr(delta, "content", None):
+                    full_response += delta.content
+                    yield delta.content
+
+                for fragment in getattr(delta, "tool_calls", []) or []:
+                    index = fragment.index
+
+                    if index not in tool_calls:
+                        tool_calls[index] = {
+                            "id": "",
+                            "name": "",
+                            "arguments": ""
+                        }
+
+                    if getattr(fragment, "id", None):
+                        tool_calls[index]["id"] = fragment.id
+
+                    function_obj = getattr(fragment, "function", None)
+                    if function_obj:
+                        if getattr(function_obj, "name", None):
+                            tool_calls[index]["name"] += function_obj.name
+
+                        if getattr(function_obj, "arguments", None):
+                            tool_calls[index]["arguments"] += function_obj.arguments
+
+            if not tool_calls:
+                break
+
+            assistant_message = {
+                "role": "assistant",
+                "content": full_response or None,
+                "tool_calls": []
+            }
+
+            for tool in tool_calls.values():
+                assistant_message["tool_calls"].append({
+                    "id": tool["id"],
+                    "type": "function",
+                    "function": {
+                        "name": tool["name"],
+                        "arguments": tool["arguments"]
+                    }
+                })
+
+            messages.append(assistant_message)
+            tool_rounds += 1
+
+            for tool in tool_calls.values():
+                try:
+                    function_args = json.loads(tool["arguments"])
+                    function_name = tool["name"]
+
+                    if function_name == "web_search":
+                        query = function_args.get("query", "")
+
+                        if not isinstance(query, str) or not query.strip():
+                            raise ValueError("Пустой поисковый запрос")
+
+                        today = datetime.now().strftime("%d.%m.%Y")
+                        search_query = await asyncio.to_thread(
+                            reforma.reform,
+                            query,
+                            today
+                        )
+
+                        print(f"Исходный запрос: {query}")
+                        print(f"Поисковый запрос: {search_query}")
+
+                        results = await asyncio.to_thread(
+                            websearch.search_web,
+                            search_query
+                        )
+
+                        if isinstance(results, str):
+                            result_text = results
+                        else:
+                            result_text = "\n\n".join(map(str, results))
+
+                        if not result_text:
+                            result_text = "Поиск не дал результатов."
+                    else:
+                        result_text = "Неизвестный инструмент."
+
+                except Exception as exc:
+                    result_text = f"Ошибка выполнения инструмента: {exc}"
+                    print(result_text)
+
+                messages.append({
+                    "role": "tool",
+                    "tool_call_id": tool["id"],
+                    "content": result_text
+                })
+
+    except Exception as exc:
+        print(f"Ошибка стриминга: {exc}")
+        traceback.print_exc()
 
 async def clean_for_tts(text):
     text = re.sub(r'https?://\S+|www\.\S+', '', text)
@@ -185,7 +319,7 @@ async def search_mes(message):
         )
        
         ai_response_text = ""
-        async for chunk in streamfrom([{"role": "user", "content": prompt_text}]):
+        async for chunk in streamfrom([{"role": "user", "content": prompt_text}], allow_tools=False):
             ai_response_text += chunk
             
         chat.append({"role": "assistant", "content": ai_response_text})
@@ -298,8 +432,8 @@ async def voice_answer(message):
         f.write(voice_bytes)
 
     print("CUDA DLL существует:", os.path.exists(
-	os.path.join(CUDA_DLL_PATH, "cublas64_12.dll")
-))
+        os.path.join(CUDA_DLL_PATH, "cublas64_12.dll")
+    ))
     text = await asyncio.to_thread(stt.transcribe_audio, "voice.ogg")
 
     chat.append({"role": "user", "content": text})
