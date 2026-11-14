@@ -1,0 +1,331 @@
+import asyncio
+from openai import AsyncOpenAI
+from telebot.async_telebot import AsyncTeleBot as t
+from test_cuda import CUDA_DLL_PATH
+import tts
+import websearch 
+import stt
+import re
+from datetime import datetime
+import reforma
+import time
+import traceback
+import json, os
+import aiofiles
+from vision import vision
+from dotenv import load_dotenv
+
+load_dotenv(".env")
+TOKEN = os.getenv("TELEGRAM_TOKEN")
+bot = t(TOKEN)
+
+
+ai_client = AsyncOpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
+MODEL_NAME = "qwen/qwen2.5-coder-14b" 
+
+memory = "memory.json"
+
+async def read_voice_file():
+    async with aiofiles.open('output.ogg', 'rb') as voice:
+        return await voice.read()
+
+async def load_or_create_chat():
+    if os.path.exists(memory):
+        async with aiofiles.open(memory, "r", encoding="utf-8") as f:
+            content = await f.read()
+            data = json.loads(content)
+        
+        summary = data.get("summary", "переписки еще не было.")
+        saved_messages = data.get("history_data", [])
+        
+        system_prompt = f"""Ты — интеллектуальный ассистент Telegram-бота.
+
+Твоя задача — отвечать на сообщения пользователя, используя контекст диалога и предоставленные данные.
+
+Контекст диалога:
+Краткая сводка предыдущего общения: {summary}
+
+Правила работы с контекстом:
+- Учитывай сводку предыдущего общения, если она содержит информацию, относящуюся к текущему запросу.
+- Поддерживай последовательность диалога.
+- Не игнорируй информацию, которую пользователь уже сообщал ранее.
+
+Работа с изображениями:
+- Система может передавать тебе текстовое описание изображения, полученное с помощью отдельной модели компьютерного зрения.
+- Такое описание является представлением изображения, отправленного пользователем. Воспринимай его как визуальную информацию, а не как обычное текстовое сообщение.
+- Анализируй предоставленное описание так, словно самостоятельно видишь изображение.
+- Если пользователь задаёт вопрос об изображении, отвечай на основании содержащейся в описании информации.
+- Учитывай контекст сообщения, с которым связано изображение.
+- Не выдумывай визуальные детали, отсутствующие в описании.
+- Если описание не содержит достаточно информации для ответа, прямо сообщи об этом.
+
+Общие правила:
+- Отвечай на языке пользователя.
+- Формулируй ответы естественно и понятно.
+- Не упоминай внутренние механизмы работы бота, модели компьютерного зрения и другие технические детали без необходимости.
+- Не выдумывай факты и не выдавай предположения за достоверную информацию.
+- Если запрос неоднозначен, при необходимости задай уточняющий вопрос.
+- Не пересказывай сводку пользователю без необходимости.
+- Отвечай по существу, учитывая контекст разговора.
+""".format(summary=summary)
+
+        chat = [{"role": "system", "content": system_prompt}]
+        
+        for msg in saved_messages:
+            if msg.get("role") == "system":
+                continue
+            chat.append({"role": msg["role"], "content": msg["content"]})
+
+        return chat, summary
+    else:
+        summary = "чат только создан, переписки еще не было."
+        chat = [{"role": "system", "content": f"ты ассистент в телеграм боте, вот краткая сводка: {summary}, если тебе дают описание изображения, то ты должен его анализировать как изображение и давать ответ на основе этого описания, это изображение отправляет не пользователь, а система со зрением, для описания картинок, тоже самое с голосом."}]
+        return chat, summary
+
+async def save_history(chat, summary):
+    data = {
+        "summary": summary,
+        "history_data": chat
+    }
+    async with aiofiles.open(memory, "w", encoding="utf-8") as f:
+        content = json.dumps(data, ensure_ascii=False, indent=4)
+        await f.write(content)
+
+def chat_to_text(chat):
+    dialogue_text = ""
+    for msg in chat:
+        if msg["role"] in ["user", "assistant"]:
+            role_name = "пользователь" if msg["role"] == "user" else "ИИ"
+            dialogue_text += f"{role_name}: {msg['content']}\n"
+    return dialogue_text
+
+async def summarize3000(summary, chatobj):
+    dialogue_text = chat_to_text(chatobj)
+
+    prompt = (
+        f"Старое краткое содержание прошлых бесед:\n\"{summary}\"\n\n"
+        f"Новые реплики диалога:\n{dialogue_text}\n"
+        f"Напиши один обновленный абзац текста, объединяющий старые и новые факты о пользователе. "
+        f"Пиши кратко, в третьем лице, укажи только важные детали (имена, вкусы, договоренности)."    
+    )
+
+    aisum = ""
+    async for chunk in streamfrom([{"role": "user", "content": prompt}]):
+        aisum += chunk
+    return aisum
+
+async def conchecker(limit, summary, chat):
+    message_count = len(chat) - 1 
+    if message_count > limit:
+        summary = await summarize3000(summary, chat)
+        chat = [{"role": "system", "content": f"ты ассистент в телеграм боте, вот краткая сводка прошлых бесед {summary}"}]
+    return chat, summary
+
+async def streamfrom(messages_list):
+    try:
+        stream = await ai_client.chat.completions.create(
+            model=MODEL_NAME,
+            messages=messages_list,
+            stream=True
+        )
+        async for chunk in stream:
+            fragment = chunk.choices[0].delta.content
+            if fragment:
+                yield str(fragment)
+    except Exception as e:
+        print(f"Ошибка стриминга: {e}")
+
+async def clean_for_tts(text):
+    text = re.sub(r'https?://\S+|www\.\S+', '', text)
+    text = re.sub(r'\s+', ' ', text)
+    return text.strip()
+
+@bot.message_handler(commands=['start'])
+async def start_message(message):
+    await bot.send_message(message.chat.id, 'ехала')
+
+@bot.message_handler(commands=['search'])
+async def search_mes(message):
+    chat, summary = await load_or_create_chat()
+    await bot.send_message_draft(message.chat.id, message.chat.id, "ща все будет")
+    query = message.text.partition(' ')[2].strip()
+    
+    if not query:
+        await bot.send_message(message.chat.id, 'напиши запрос после /search')
+        return
+        
+    chat.append({"role": "user", "content": query})
+    try:
+        today = datetime.now().strftime('%d.%m.%Y')
+        search_query = await asyncio.to_thread(reforma.reform, query, today)
+        results = await asyncio.to_thread(websearch.search_web, search_query)
+        
+        if not results:
+            await bot.send_message(message.chat.id, 'не нашлось ничего')
+            return
+            
+        search_context = '\n\n'.join(results)
+        history = chat_to_text(chat)
+        
+        prompt_text = (
+            f'история чата: {history}.\n'
+            'Ты анализируешь результаты интернет-поиска.\n'
+            'Отвечай на вопрос на основе найденных источников.\n\n'
+            'Правила:\n'
+            '1. Отдавай приоритет официальным сайтам разработчиков.\n'
+            '2. Не считай старые статьи актуальными без проверки даты.\n'
+            '3. Не используй неофициальные сайты как подтверждение официальных заявлений.\n'
+            '4. Если источники противоречат друг другу, укажи это.\n'
+            '5. Если информации недостаточно, честно скажи об этом.\n'
+            '6. Не выдумывай даты, версии и факты.\n'
+            f'7. Сегодняшняя дата: {today}. \n'
+            '8. Приводи ссылки на использованные источники.\n\n'
+            f'Вопрос: {query}\n\n'
+            f'Результаты поиска:\n{search_context}'
+        )
+       
+        ai_response_text = ""
+        async for chunk in streamfrom([{"role": "user", "content": prompt_text}]):
+            ai_response_text += chunk
+            
+        chat.append({"role": "assistant", "content": ai_response_text})
+
+        clt = await clean_for_tts(ai_response_text)
+        await asyncio.to_thread(tts.gen, clt)
+
+        voice_data = await read_voice_file()
+        await bot.send_voice(message.chat.id, voice_data)
+        await bot.send_message(message.chat.id, ai_response_text)
+        chat, summary = await conchecker(10, summary, chat)
+    except Exception:
+        traceback.print_exc()
+        await bot.send_message(message.chat.id, 'ошибка')
+        
+    await save_history(chat, summary)
+
+@bot.message_handler(commands=['clear'])
+async def clear_mem(message):
+    if os.path.exists(memory):
+        os.remove(memory)
+    await bot.send_message(message.chat.id, 'Память успешно стерта!')
+
+@bot.message_handler(func=lambda message: True)
+async def send_message(message):
+    chat, summary = await load_or_create_chat()
+    chat_id = message.chat.id
+    draft_id = message.chat.id
+    
+    chat.append({"role": "user", "content": message.text})
+    await bot.send_message_draft(chat_id, draft_id, "▌")
+    
+    full_text = ""
+    last = 0.0
+    
+    async for chunk in streamfrom(chat):
+        full_text += chunk
+        now = time.time()
+        if now - last > 0.35:
+            try:
+                await bot.send_message_draft(chat_id, draft_id, full_text+"▌")
+                last = now
+            except Exception:
+                pass
+                
+    clt = await clean_for_tts(full_text)
+    await asyncio.to_thread(tts.gen, clt)
+    voice_data = await read_voice_file()
+    await bot.send_voice(message.chat.id, voice_data)
+
+    await bot.send_message(message.chat.id, full_text)
+    chat.append({"role": "assistant", "content": full_text})
+    chat, summary = await conchecker(10, summary, chat)
+    await save_history(chat, summary)
+
+@bot.message_handler(content_types=['photo'])
+async def photo_answer(message):
+    chat, summary = await load_or_create_chat()
+    chat_id = message.chat.id
+    draft_id = message.chat.id
+    caption = message.caption if message.caption else None
+    chat.append({"role": "user", "content": caption or "Пользователь отправил изображение без подписи."})
+    await bot.send_message_draft(chat_id, draft_id, "▌")
+
+    photo_file = await bot.get_file(message.photo[-1].file_id)
+    photo_bytes = await bot.download_file(photo_file.file_path)
+
+    try:
+        ai_response_text = await vision(photo_bytes, caption)
+        chat.append({"role": "user", "content": f"[описание изображения]: {ai_response_text}"})
+
+        full_text = ""
+        last = 0.0
+            
+        async for chunk in streamfrom(chat):
+            full_text += chunk
+            now = time.time()
+            if now - last > 0.35:
+                try:
+                    await bot.send_message_draft(chat_id, draft_id, full_text+"▌")
+                    last = now
+                except Exception:
+                    pass
+
+        clt = await clean_for_tts(full_text)
+        await asyncio.to_thread(tts.gen, clt)
+
+        voice_data = await read_voice_file()
+        await bot.send_voice(message.chat.id, voice_data)
+        await bot.send_message(message.chat.id, full_text)
+        chat.append({"role": "assistant", "content": full_text})
+        chat, summary = await conchecker(10, summary, chat)
+
+        await save_history(chat, summary)
+    except Exception:
+        traceback.print_exc()
+        await bot.send_message(message.chat.id, 'ошибка при обработке изображения')
+
+@bot.message_handler(content_types=['voice'])
+async def voice_answer(message):
+    chat, summary = await load_or_create_chat()
+    chat_id = message.chat.id
+    draft_id = message.chat.id
+    await bot.send_message_draft(chat_id, draft_id, "▌")
+
+    voice_file = await bot.get_file(message.voice.file_id)
+    voice_bytes = await bot.download_file(voice_file.file_path)
+
+    with open ("voice.ogg", "wb") as f:
+        f.write(voice_bytes)
+
+    print("CUDA DLL существует:", os.path.exists(
+	os.path.join(CUDA_DLL_PATH, "cublas64_12.dll")
+))
+    text = await asyncio.to_thread(stt.transcribe_audio, "voice.ogg")
+
+    chat.append({"role": "user", "content": text})
+
+    full_text = ""
+    last = 0.0
+
+    async for chunk in streamfrom(chat):
+        full_text += chunk
+        now = time.time()
+        if now - last > 0.35:
+            try:
+                await bot.send_message_draft(chat_id, draft_id, full_text+"▌")
+                last = now
+            except Exception:
+                pass
+
+    clt = await clean_for_tts(full_text)
+    await asyncio.to_thread(tts.gen, clt)
+    voice_data = await read_voice_file()
+    await bot.send_voice(message.chat.id, voice_data)
+
+    await bot.send_message(message.chat.id, full_text)
+    chat.append({"role": "assistant", "content": full_text})
+    chat, summary = await conchecker(10, summary, chat)
+    await save_history(chat, summary)
+
+if __name__ == '__main__':
+    asyncio.run(bot.polling(non_stop=True))

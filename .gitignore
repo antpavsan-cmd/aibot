@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+telegram-bot-env/
+venv/
+.venv/
+
+# Secrets
+.env
+
+# Local CUDA libraries
+cuda-libs/
+
+# IDE
+.vscode/
+
+# User data and chat history
+memory.json
+
+# Generated audio files
+output.ogg
+output.wav
+voice.ogg
+
+# Local TTS model
+ru_RU-denis-medium.onnx
+ru_RU-denis-medium.onnx.json
