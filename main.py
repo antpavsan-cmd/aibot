@@ -1,4 +1,5 @@
 import asyncio
+import base64
 from openai import AsyncOpenAI
 from telebot.async_telebot import AsyncTeleBot as t
 from test_cuda import CUDA_DLL_PATH
@@ -12,18 +13,22 @@ import time
 import traceback
 import json, os
 import aiofiles
-from vision import vision
 from dotenv import load_dotenv
 
 load_dotenv(".env")
 TOKEN = os.getenv("TELEGRAM_TOKEN")
 bot = t(TOKEN)
-
+today = datetime.now().strftime("%d.%m.%Y")
 
 ai_client = AsyncOpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
-MODEL_NAME = "qwen2.5-14b-instruct" 
+MODEL_NAME = "qwen3.8-27b" 
 
 memory = "memory.json"
+async def update_status(chat_id, draft_id, text):
+    try:
+        await bot.send_message_draft(chat_id, draft_id, text)
+    except Exception as e:
+        print(f"Ошибка при обновлении статуса: {e}")
 
 tools = [{
 	"type": "function",
@@ -70,13 +75,18 @@ async def load_or_create_chat():
 - Не игнорируй информацию, которую пользователь уже сообщал ранее.
 
 Работа с изображениями:
-- Система может передавать тебе текстовое описание изображения, полученное с помощью отдельной модели компьютерного зрения.
-- Такое описание является представлением изображения, отправленного пользователем. Воспринимай его как визуальную информацию, а не как обычное текстовое сообщение.
-- Анализируй предоставленное описание так, словно самостоятельно видишь изображение.
-- Если пользователь задаёт вопрос об изображении, отвечай на основании содержащейся в описании информации.
-- Учитывай контекст сообщения, с которым связано изображение.
-- Не выдумывай визуальные детали, отсутствующие в описании.
-- Если описание не содержит достаточно информации для ответа, прямо сообщи об этом.
+Ты умеешь анализировать изображения.
+При получении изображения:
+- Внимательно изучи все видимые объекты и детали.
+- Учитывай текст, надписи, интерфейсы и мелкие элементы.
+- Не выдумывай детали, которые невозможно различить.
+- Если пользователь задаёт вопрос об определённой части изображения,
+	сосредоточься именно на ней.
+- Если изображение содержит код, текст или скриншот,
+	постарайся точно прочитать его.
+- Если контекст изображения непонятен, уточни у пользователя.
+Не описывай изображение целиком без необходимости.
+В первую очередь отвечай на вопрос пользователя..
 
 Ты можешь использовать доступные инструменты.
 
@@ -85,6 +95,14 @@ async def load_or_create_chat():
 - Не показывай пользователю JSON вызова инструмента.
 - Не проси разрешения на поиск, если пользователь уже задал вопрос, требующий актуальной информации.
 - После получения результатов инструмента сформируй ответ на их основе.
+
+Работа с интернетом:
+- Самостоятельно решай, когда необходим интернет-поиск.
+- Формируй поисковые запросы самостоятельно.
+- Учитывай контекст переписки при составлении запросов.
+- При необходимости выполняй несколько поисков с разными запросами.
+- Не ищи информацию, если можешь достоверно и актуально на {today} ответить без интернета.
+- После получения результатов анализируй их и отвечай пользователю.
 
 Общие правила:
 - Отвечай на языке пользователя.
@@ -148,12 +166,14 @@ async def conchecker(limit, summary, chat):
         chat = [{"role": "system", "content": f"ты ассистент в телеграм боте, вот краткая сводка прошлых бесед {summary}"}]
     return chat, summary
 
-async def streamfrom(messages_list, allow_tools=True):
+async def streamfrom(messages_list, allow_tools=True, status_callback=None):
     messages = list(messages_list)
     tool_rounds = 0
 
     try:
         while True:
+            if status_callback:
+                await status_callback("думаю")
             request = {
                 "model": MODEL_NAME,
                 "messages": messages,
@@ -202,7 +222,7 @@ async def streamfrom(messages_list, allow_tools=True):
 
             assistant_message = {
                 "role": "assistant",
-                "content": full_response or None,
+                "content": full_response,
                 "tool_calls": []
             }
 
@@ -226,29 +246,27 @@ async def streamfrom(messages_list, allow_tools=True):
 
                     if function_name == "web_search":
                         query = function_args.get("query", "")
+                        if status_callback:
+                            await status_callback("ищу в интернете")
 
                         if not isinstance(query, str) or not query.strip():
                             raise ValueError("Пустой поисковый запрос")
 
-                        today = datetime.now().strftime("%d.%m.%Y")
-                        search_query = await asyncio.to_thread(
-                            reforma.reform,
-                            query,
-                            today
-                        )
 
                         print(f"Исходный запрос: {query}")
-                        print(f"Поисковый запрос: {search_query}")
 
                         results = await asyncio.to_thread(
                             websearch.search_web,
-                            search_query
+                            query
                         )
 
                         if isinstance(results, str):
                             result_text = results
                         else:
                             result_text = "\n\n".join(map(str, results))
+                        if status_callback:
+                            await status_callback("анализирую результаты поиска")
+                        
 
                         if not result_text:
                             result_text = "Поиск не дал результатов."
@@ -267,7 +285,8 @@ async def streamfrom(messages_list, allow_tools=True):
 
     except Exception as exc:
         print(f"Ошибка стриминга: {exc}")
-        traceback.print_exc()
+        if hasattr(exc, "response"):
+            print(f"Ответ сервера:{exc.response.text}")
 
 async def clean_for_tts(text):
     text = re.sub(r'https?://\S+|www\.\S+', '', text)
@@ -350,12 +369,15 @@ async def send_message(message):
     draft_id = message.chat.id
     
     chat.append({"role": "user", "content": message.text})
-    await bot.send_message_draft(chat_id, draft_id, "▌")
+    async def status_callback(status_text):
+        await update_status(chat_id, draft_id, status_text)
+
+    await status_callback("думаю")
     
     full_text = ""
     last = 0.0
     
-    async for chunk in streamfrom(chat):
+    async for chunk in streamfrom(chat, status_callback=status_callback):
         full_text += chunk
         now = time.time()
         if now - last > 0.35:
@@ -381,20 +403,34 @@ async def photo_answer(message):
     chat_id = message.chat.id
     draft_id = message.chat.id
     caption = message.caption if message.caption else None
-    chat.append({"role": "user", "content": caption or "Пользователь отправил изображение без подписи."})
-    await bot.send_message_draft(chat_id, draft_id, "▌")
-
     photo_file = await bot.get_file(message.photo[-1].file_id)
     photo_bytes = await bot.download_file(photo_file.file_path)
+    image_base64 = base64.b64encode(photo_bytes).decode("utf-8")
+    image_url = f"data:image/jpeg;base64,{image_base64}"
+    caption = message.caption or "Проанализируй это изображение."
+    request_chat = chat + [{"role": "user", "content": [
+        {
+            "type": "text",
+            "text": f"Пользователь отправил изображение {caption}"
+        },
+        {
+            "type": "image_url",
+            "image_url": {
+                "url": image_url,
+            }
+        }
+    ]}]
+
+    async def status_callback(status_text):
+        await update_status(chat_id, draft_id, status_text)
+    await status_callback("анализирую изображение")
 
     try:
-        ai_response_text = await vision(photo_bytes, caption)
-        chat.append({"role": "user", "content": f"[описание изображения]: {ai_response_text}"})
 
         full_text = ""
         last = 0.0
             
-        async for chunk in streamfrom(chat):
+        async for chunk in streamfrom(request_chat, status_callback=status_callback):
             full_text += chunk
             now = time.time()
             if now - last > 0.35:
@@ -410,7 +446,18 @@ async def photo_answer(message):
         voice_data = await read_voice_file()
         await bot.send_voice(message.chat.id, voice_data)
         await bot.send_message(message.chat.id, full_text)
-        chat.append({"role": "assistant", "content": full_text})
+        chat.append({
+            "role": "user",
+            "content": [{
+                "type": "text",
+                "text": f"Пользователь отправил изображение {caption}"
+            }]
+        })
+
+        chat.append({
+	        "role": "assistant",
+	        "content": full_text
+        })
         chat, summary = await conchecker(10, summary, chat)
 
         await save_history(chat, summary)
@@ -423,7 +470,9 @@ async def voice_answer(message):
     chat, summary = await load_or_create_chat()
     chat_id = message.chat.id
     draft_id = message.chat.id
-    await bot.send_message_draft(chat_id, draft_id, "▌")
+    async def status_callback(status_text):
+        await update_status(chat_id, draft_id, status_text)
+    await status_callback("обрабатываю голосовое сообщение")
 
     voice_file = await bot.get_file(message.voice.file_id)
     voice_bytes = await bot.download_file(voice_file.file_path)
@@ -441,7 +490,7 @@ async def voice_answer(message):
     full_text = ""
     last = 0.0
 
-    async for chunk in streamfrom(chat):
+    async for chunk in streamfrom(chat, status_callback=status_callback):
         full_text += chunk
         now = time.time()
         if now - last > 0.35:
