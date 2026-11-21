@@ -1,7 +1,7 @@
 import lmstudio as lms
 
-
-model = lms.llm('qwen3.8-27b')
+    
+model = lms.llm('qwen3.8-9b-distill')
 
 def reform(query, today):
     prompt = f"""

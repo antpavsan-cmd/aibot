@@ -5,6 +5,7 @@ from telebot.async_telebot import AsyncTeleBot as t
 from test_cuda import CUDA_DLL_PATH
 import tts
 import websearch 
+from filetool import read_file, write_file
 import stt
 import re
 from datetime import datetime
@@ -21,7 +22,8 @@ bot = t(TOKEN)
 today = datetime.now().strftime("%d.%m.%Y")
 
 ai_client = AsyncOpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
-MODEL_NAME = "qwen3.8-27b" 
+MODEL_NAME1 = "qwen3.8-27b"
+MODEL_NAME2 = "qwen3.8-9b-distill"
 
 memory = "memory.json"
 async def update_status(chat_id, draft_id, text):
@@ -46,7 +48,47 @@ tools = [{
 			"required": ["query"]
 		}
 	}
-}]
+
+},
+    {
+        "type": "function",
+        "function": {
+            "name": "read_file",
+            "description": "Читает содержимое файла.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "file_path": {
+                        "type": "string",
+                        "description": "Путь к файлу"
+                    }
+                },
+                "required": ["file_path"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "write_file",
+            "description": "Записывает содержимое в файл.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "file_path": {
+                        "type": "string",
+                        "description": "Путь к файлу"
+                    },
+                    "contents": {
+                        "type": "string",
+                        "description": "Содержимое файла"
+                    }
+                },
+                "required": ["file_path", "contents"]
+            }
+        }
+    }
+]
 
 
 async def read_voice_file():
@@ -128,9 +170,10 @@ async def load_or_create_chat():
         return chat, summary
 
 async def save_history(chat, summary):
+    clean_history = [msg for msg in chat if msg.get("role") != "system"]
     data = {
         "summary": summary,
-        "history_data": chat
+        "history_data": clean_history
     }
     async with aiofiles.open(memory, "w", encoding="utf-8") as f:
         content = json.dumps(data, ensure_ascii=False, indent=4)
@@ -175,12 +218,12 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None):
             if status_callback:
                 await status_callback("думаю")
             request = {
-                "model": MODEL_NAME,
+                "model": MODEL_NAME2,
                 "messages": messages,
                 "stream": True
             }
 
-            if allow_tools and tool_rounds < 5:
+            if allow_tools and tool_rounds < 8:
                 request["tools"] = tools
                 request["tool_choice"] = "auto"
 
@@ -270,6 +313,18 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None):
 
                         if not result_text:
                             result_text = "Поиск не дал результатов."
+                    elif function_name == "read_file":
+                        file_path = function_args.get("file_path", "")
+                        if status_callback:
+                            await status_callback("читаю файл")
+                        result_text = await read_file(file_path)
+                    elif function_name == "write_file":
+                        file_path = function_args.get("file_path", "")
+                        contents = function_args.get("contents", "")
+                        if status_callback:
+                            await status_callback("записываю файл")
+                        await write_file(file_path, contents)
+                        result_text = f"Содержимое успешно записано в файл: {file_path}"
                     else:
                         result_text = "Неизвестный инструмент."
 
@@ -386,6 +441,13 @@ async def send_message(message):
                 last = now
             except Exception:
                 pass
+
+    if not full_text.strip():
+        await bot.send_message(
+            message.chat.id,
+            "Не удалось получить ответ от модели. Попробуйте ещё раз."
+        )
+        return
                 
     clt = await clean_for_tts(full_text)
     await asyncio.to_thread(tts.gen, clt)
@@ -448,10 +510,7 @@ async def photo_answer(message):
         await bot.send_message(message.chat.id, full_text)
         chat.append({
             "role": "user",
-            "content": [{
-                "type": "text",
-                "text": f"Пользователь отправил изображение {caption}"
-            }]
+            "content": f"Пользователь отправил изображение {caption}"
         })
 
         chat.append({
