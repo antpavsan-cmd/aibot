@@ -5,7 +5,7 @@ from telebot.async_telebot import AsyncTeleBot as t
 from test_cuda import CUDA_DLL_PATH
 import tts
 import websearch 
-from filetool import read_file, write_file
+from mcp_client import MCPManager
 import stt
 import re
 from datetime import datetime
@@ -20,10 +20,11 @@ load_dotenv(".env")
 TOKEN = os.getenv("TELEGRAM_TOKEN")
 bot = t(TOKEN)
 today = datetime.now().strftime("%d.%m.%Y")
-
+mcp_manager = MCPManager()
 ai_client = AsyncOpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
 MODEL_NAME1 = "qwen3.8-27b"
-MODEL_NAME2 = "qwen3.8-9b-distill"
+MODEL_NAME2 = "qwen/qwen3.5-9b"
+model_name = MODEL_NAME2
 
 memory = "memory.json"
 async def update_status(chat_id, draft_id, text):
@@ -32,84 +33,12 @@ async def update_status(chat_id, draft_id, text):
     except Exception as e:
         print(f"Ошибка при обновлении статуса: {e}")
 
-tools = [{
-	"type": "function",
-	"function": {
-		"name": "web_search",
-		"description": "Ищет актуальную информацию в интернете. Используй, когда нужны свежие данные или информация, которой может не быть в твоих знаниях.",
-		"parameters": {
-			"type": "object",
-			"properties": {
-				"query": {
-					"type": "string",
-					"description": "Поисковый запрос"
-				}
-			},
-			"required": ["query"]
-		}
-	}
-
-},
-    {
-        "type": "function",
-        "function": {
-            "name": "read_file",
-            "description": "Читает содержимое файла.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "Путь к файлу"
-                    }
-                },
-                "required": ["file_path"]
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "write_file",
-            "description": "Записывает содержимое в файл.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "Путь к файлу"
-                    },
-                    "contents": {
-                        "type": "string",
-                        "description": "Содержимое файла"
-                    }
-                },
-                "required": ["file_path", "contents"]
-            }
-        }
-    }
-]
-
-
-async def read_voice_file():
-    async with aiofiles.open('output.ogg', 'rb') as voice:
-        return await voice.read()
-
-async def load_or_create_chat():
-    if os.path.exists(memory):
-        async with aiofiles.open(memory, "r", encoding="utf-8") as f:
-            content = await f.read()
-            data = json.loads(content)
-        
-        summary = data.get("summary", "переписки еще не было.")
-        saved_messages = data.get("history_data", [])
-        
-        system_prompt = f"""Ты — интеллектуальный ассистент Telegram-бота.
+system_prompt = f"""Ты — интеллектуальный ассистент Telegram-бота.
 
 Твоя задача — отвечать на сообщения пользователя, используя контекст диалога и предоставленные данные.
 
 Контекст диалога:
-Краткая сводка предыдущего общения: {summary}
+Краткая сводка предыдущего общения передаётся отдельно в контексте запроса.
 
 Правила работы с контекстом:
 - Учитывай сводку предыдущего общения, если она содержит информацию, относящуюся к текущему запросу.
@@ -123,9 +52,9 @@ async def load_or_create_chat():
 - Учитывай текст, надписи, интерфейсы и мелкие элементы.
 - Не выдумывай детали, которые невозможно различить.
 - Если пользователь задаёт вопрос об определённой части изображения,
-	сосредоточься именно на ней.
+    сосредоточься именно на ней.
 - Если изображение содержит код, текст или скриншот,
-	постарайся точно прочитать его.
+    постарайся точно прочитать его.
 - Если контекст изображения непонятен, уточни у пользователя.
 Не описывай изображение целиком без необходимости.
 В первую очередь отвечай на вопрос пользователя..
@@ -154,7 +83,41 @@ async def load_or_create_chat():
 - Если запрос неоднозначен, при необходимости задай уточняющий вопрос.
 - Не пересказывай сводку пользователю без необходимости.
 - Отвечай по существу, учитывая контекст разговора.
-""".format(summary=summary)
+"""
+tools = [{
+    "type": "function",
+    "function": {
+        "name": "web_search",
+        "description": "Ищет актуальную информацию в интернете. Используй, когда нужны свежие данные или информация, которой может не быть в твоих знаниях.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Поисковый запрос"
+                }
+            },
+            "required": ["query"]
+        }
+    }
+}
+]
+
+
+async def read_voice_file():
+    async with aiofiles.open('output.ogg', 'rb') as voice:
+        return await voice.read()
+
+async def load_or_create_chat():
+    if os.path.exists(memory):
+        async with aiofiles.open(memory, "r", encoding="utf-8") as f:
+            content = await f.read()
+            data = json.loads(content)
+        
+        summary = data.get("summary", "переписки еще не было.")
+        saved_messages = data.get("history_data", [])
+        
+        
 
         chat = [{"role": "system", "content": system_prompt}]
         
@@ -166,7 +129,7 @@ async def load_or_create_chat():
         return chat, summary
     else:
         summary = "чат только создан, переписки еще не было."
-        chat = [{"role": "system", "content": f"ты ассистент в телеграм боте, вот краткая сводка: {summary}, если тебе дают описание изображения, то ты должен его анализировать как изображение и давать ответ на основе этого описания, это изображение отправляет не пользователь, а система со зрением, для описания картинок, тоже самое с голосом."}]
+        chat = [{"role": "system", "content": system_prompt}]
         return chat, summary
 
 async def save_history(chat, summary):
@@ -206,11 +169,20 @@ async def conchecker(limit, summary, chat):
     message_count = len(chat) - 1 
     if message_count > limit:
         summary = await summarize3000(summary, chat)
-        chat = [{"role": "system", "content": f"ты ассистент в телеграм боте, вот краткая сводка прошлых бесед {summary}"}]
+        chat = [{"role": "system", "content": system_prompt}]
     return chat, summary
 
-async def streamfrom(messages_list, allow_tools=True, status_callback=None):
-    messages = list(messages_list)
+async def streamfrom(messages_list, allow_tools=True, status_callback=None, summary=None):
+    messages = [msg for msg in messages_list if msg.get("role") != "system"]
+    messages.insert(0, {"role": "system", "content": system_prompt})
+    if summary and summary.strip():
+        messages.insert(1, {
+            "role": "user",
+            "content": (
+                "Контекст предыдущих бесед — справочная информация, "
+                f"не отдельный запрос:\n{summary}"
+            )
+        })
     tool_rounds = 0
 
     try:
@@ -218,13 +190,13 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None):
             if status_callback:
                 await status_callback("думаю")
             request = {
-                "model": MODEL_NAME2,
+                "model": model_name,
                 "messages": messages,
                 "stream": True
             }
 
             if allow_tools and tool_rounds < 8:
-                request["tools"] = tools
+                request["tools"] = tools + mcp_manager.mcp2openai()
                 request["tool_choice"] = "auto"
 
             stream = await ai_client.chat.completions.create(**request)
@@ -313,20 +285,26 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None):
 
                         if not result_text:
                             result_text = "Поиск не дал результатов."
-                    elif function_name == "read_file":
-                        file_path = function_args.get("file_path", "")
-                        if status_callback:
-                            await status_callback("читаю файл")
-                        result_text = await read_file(file_path)
-                    elif function_name == "write_file":
-                        file_path = function_args.get("file_path", "")
-                        contents = function_args.get("contents", "")
-                        if status_callback:
-                            await status_callback("записываю файл")
-                        await write_file(file_path, contents)
-                        result_text = f"Содержимое успешно записано в файл: {file_path}"
                     else:
-                        result_text = "Неизвестный инструмент."
+                        if status_callback:
+                            await status_callback("работаю с файлами")
+
+                        mcp_result = await mcp_manager.call_tool(
+                            function_name,
+                            function_args
+                        )
+
+                        result_text = "\n".join(
+                            block.text
+                            for block in mcp_result.content
+                            if hasattr(block, "text")
+                        )
+
+                        if mcp_result.is_error:
+                            result_text = f"Ошибка MCP: {result_text}"
+
+                        if not result_text:
+                            result_text = "Инструмент выполнен, но не вернул текстового результата."
 
                 except Exception as exc:
                     result_text = f"Ошибка выполнения инструмента: {exc}"
@@ -351,6 +329,16 @@ async def clean_for_tts(text):
 @bot.message_handler(commands=['start'])
 async def start_message(message):
     await bot.send_message(message.chat.id, 'ехала')
+
+@bot.message_handler(commands=['change_model'])
+async def change_model(message):
+    global model_name
+    if model_name == MODEL_NAME1:
+        model_name = MODEL_NAME2
+        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME2}')
+    else:
+        model_name = MODEL_NAME1
+        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME1}')
 
 @bot.message_handler(commands=['search'])
 async def search_mes(message):
@@ -393,7 +381,11 @@ async def search_mes(message):
         )
        
         ai_response_text = ""
-        async for chunk in streamfrom([{"role": "user", "content": prompt_text}], allow_tools=False):
+        async for chunk in streamfrom(
+            [{"role": "user", "content": prompt_text}],
+            allow_tools=False,
+            summary=summary
+        ):
             ai_response_text += chunk
             
         chat.append({"role": "assistant", "content": ai_response_text})
@@ -432,7 +424,7 @@ async def send_message(message):
     full_text = ""
     last = 0.0
     
-    async for chunk in streamfrom(chat, status_callback=status_callback):
+    async for chunk in streamfrom(chat, status_callback=status_callback, summary=summary):
         full_text += chunk
         now = time.time()
         if now - last > 0.35:
@@ -492,7 +484,11 @@ async def photo_answer(message):
         full_text = ""
         last = 0.0
             
-        async for chunk in streamfrom(request_chat, status_callback=status_callback):
+        async for chunk in streamfrom(
+            request_chat,
+            status_callback=status_callback,
+            summary=summary
+        ):
             full_text += chunk
             now = time.time()
             if now - last > 0.35:
@@ -514,8 +510,8 @@ async def photo_answer(message):
         })
 
         chat.append({
-	        "role": "assistant",
-	        "content": full_text
+            "role": "assistant",
+            "content": full_text
         })
         chat, summary = await conchecker(10, summary, chat)
 
@@ -549,7 +545,7 @@ async def voice_answer(message):
     full_text = ""
     last = 0.0
 
-    async for chunk in streamfrom(chat, status_callback=status_callback):
+    async for chunk in streamfrom(chat, status_callback=status_callback, summary=summary):
         full_text += chunk
         now = time.time()
         if now - last > 0.35:
@@ -569,5 +565,13 @@ async def voice_answer(message):
     chat, summary = await conchecker(10, summary, chat)
     await save_history(chat, summary)
 
+async def main():
+    try:
+        await mcp_manager.connect()
+        await bot.polling(non_stop=True)
+    finally:
+        await mcp_manager.close()
+
+
 if __name__ == '__main__':
-    asyncio.run(bot.polling(non_stop=True))
+    asyncio.run(main())
