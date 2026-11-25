@@ -32,10 +32,10 @@ class MCPManager:
 					raise RuntimeError("npx.cmd не найден. Проверьте окружение Node.js")
 
 				server_params = StdioServerParameters(
-	                command="cmd",
-	                args=["/c", npx_path, "-y", "@modelcontextprotocol/server-filesystem", "C:\\Users\\Anton\\aibot"],
-	                env=os.environ.copy()
-                )
+					command=server_config["command"],
+					args=server_config["args"],
+					env=os.environ.copy()
+				)
 
 				read, write = await self.exit_stack.enter_async_context(
 					stdio_client(server_params)

@@ -10,6 +10,12 @@
 	            "C:\\Users\\Anton\\aibot"
             ]
 
+        },
+        "web-search": {
+	        "command": "node",
+	        "args": [
+		        "C:\\Users\\Anton\\aibot\\simple-web-search-mcp\\dist\\index.js"
+	        ]
         }
     }
 }

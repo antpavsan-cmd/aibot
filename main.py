@@ -27,9 +27,9 @@ MODEL_NAME2 = "qwen/qwen3.5-9b"
 model_name = MODEL_NAME2
 
 memory = "memory.json"
-async def update_status(chat_id, draft_id, text):
+async def update_status(chat_id, draft_id, text,message_thread_id):
     try:
-        await bot.send_message_draft(chat_id, draft_id, text)
+        await bot.send_message_draft(chat_id, draft_id, text,message_thread_id=message_thread_id)
     except Exception as e:
         print(f"Ошибка при обновлении статуса: {e}")
 
@@ -62,7 +62,6 @@ system_prompt = f"""Ты — интеллектуальный ассистент
 Ты можешь использовать доступные инструменты.
 
 Если для ответа требуется актуальная информация из интернета:
-- Вызывай инструмент web_search самостоятельно.
 - Не показывай пользователю JSON вызова инструмента.
 - Не проси разрешения на поиск, если пользователь уже задал вопрос, требующий актуальной информации.
 - После получения результатов инструмента сформируй ответ на их основе.
@@ -84,24 +83,6 @@ system_prompt = f"""Ты — интеллектуальный ассистент
 - Не пересказывай сводку пользователю без необходимости.
 - Отвечай по существу, учитывая контекст разговора.
 """
-tools = [{
-    "type": "function",
-    "function": {
-        "name": "web_search",
-        "description": "Ищет актуальную информацию в интернете. Используй, когда нужны свежие данные или информация, которой может не быть в твоих знаниях.",
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "query": {
-                    "type": "string",
-                    "description": "Поисковый запрос"
-                }
-            },
-            "required": ["query"]
-        }
-    }
-}
-]
 
 
 async def read_voice_file():
@@ -194,10 +175,13 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
                 "messages": messages,
                 "stream": True
             }
-
+            
             if allow_tools and tool_rounds < 8:
-                request["tools"] = tools + mcp_manager.mcp2openai()
+                request["tools"] = mcp_manager.mcp2openai()
                 request["tool_choice"] = "auto"
+
+            print("ДОСТУПНЫЕ ИНСТРУМЕНТЫ:")
+            print([tool["function"]["name"] for tool in request.get("tools", [])])
 
             stream = await ai_client.chat.completions.create(**request)
 
@@ -258,53 +242,25 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
                 try:
                     function_args = json.loads(tool["arguments"])
                     function_name = tool["name"]
+                    if status_callback:
+                        await status_callback("выполняю инструмент")
 
-                    if function_name == "web_search":
-                        query = function_args.get("query", "")
-                        if status_callback:
-                            await status_callback("ищу в интернете")
-
-                        if not isinstance(query, str) or not query.strip():
-                            raise ValueError("Пустой поисковый запрос")
-
-
-                        print(f"Исходный запрос: {query}")
-
-                        results = await asyncio.to_thread(
-                            websearch.search_web,
-                            query
-                        )
-
-                        if isinstance(results, str):
-                            result_text = results
-                        else:
-                            result_text = "\n\n".join(map(str, results))
-                        if status_callback:
-                            await status_callback("анализирую результаты поиска")
-                        
-
-                        if not result_text:
-                            result_text = "Поиск не дал результатов."
-                    else:
-                        if status_callback:
-                            await status_callback("работаю с файлами")
-
-                        mcp_result = await mcp_manager.call_tool(
+                    mcp_result = await mcp_manager.call_tool(
                             function_name,
                             function_args
                         )
 
-                        result_text = "\n".join(
+                    result_text = "\n".join(
                             block.text
                             for block in mcp_result.content
                             if hasattr(block, "text")
                         )
 
-                        if mcp_result.is_error:
-                            result_text = f"Ошибка MCP: {result_text}"
+                    if mcp_result.is_error:
+                        result_text = f"Ошибка MCP: {result_text}"
 
-                        if not result_text:
-                            result_text = "Инструмент выполнен, но не вернул текстового результата."
+                    if not result_text:
+                        result_text = "Инструмент выполнен, но не вернул текстового результата."
 
                 except Exception as exc:
                     result_text = f"Ошибка выполнения инструмента: {exc}"
@@ -328,26 +284,26 @@ async def clean_for_tts(text):
 
 @bot.message_handler(commands=['start'])
 async def start_message(message):
-    await bot.send_message(message.chat.id, 'ехала')
+    await bot.send_message(message.chat.id, 'ехала', message_thread_id=message.message_thread_id)
 
 @bot.message_handler(commands=['change_model'])
 async def change_model(message):
     global model_name
     if model_name == MODEL_NAME1:
         model_name = MODEL_NAME2
-        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME2}')
+        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME2}', message_thread_id=message.message_thread_id)
     else:
         model_name = MODEL_NAME1
-        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME1}')
+        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME1}', message_thread_id=message.message_thread_id)
 
 @bot.message_handler(commands=['search'])
 async def search_mes(message):
     chat, summary = await load_or_create_chat()
-    await bot.send_message_draft(message.chat.id, message.chat.id, "ща все будет")
+    await bot.send_message_draft(message.chat.id, message.chat.id, "ща все будет", message_thread_id=message.message_thread_id)
     query = message.text.partition(' ')[2].strip()
     
     if not query:
-        await bot.send_message(message.chat.id, 'напиши запрос после /search')
+        await bot.send_message(message.chat.id, 'напиши запрос после /search', message_thread_id=message.message_thread_id)
         return
         
     chat.append({"role": "user", "content": query})
@@ -357,7 +313,7 @@ async def search_mes(message):
         results = await asyncio.to_thread(websearch.search_web, search_query)
         
         if not results:
-            await bot.send_message(message.chat.id, 'не нашлось ничего')
+            await bot.send_message(message.chat.id, 'не нашлось ничего', message_thread_id=message.message_thread_id)
             return
             
         search_context = '\n\n'.join(results)
@@ -394,12 +350,12 @@ async def search_mes(message):
         await asyncio.to_thread(tts.gen, clt)
 
         voice_data = await read_voice_file()
-        await bot.send_voice(message.chat.id, voice_data)
-        await bot.send_message(message.chat.id, ai_response_text)
+        await bot.send_voice(message.chat.id, voice_data, message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, ai_response_text, message_thread_id=message.message_thread_id)
         chat, summary = await conchecker(10, summary, chat)
     except Exception:
         traceback.print_exc()
-        await bot.send_message(message.chat.id, 'ошибка')
+        await bot.send_message(message.chat.id, 'ошибка', message_thread_id=message.message_thread_id)
         
     await save_history(chat, summary)
 
@@ -407,17 +363,18 @@ async def search_mes(message):
 async def clear_mem(message):
     if os.path.exists(memory):
         os.remove(memory)
-    await bot.send_message(message.chat.id, 'Память успешно стерта!')
+    await bot.send_message(message.chat.id, 'Память успешно стерта!', message_thread_id=message.message_thread_id)
 
 @bot.message_handler(func=lambda message: True)
 async def send_message(message):
     chat, summary = await load_or_create_chat()
     chat_id = message.chat.id
     draft_id = message.chat.id
+    message_thread_id = message.message_thread_id
     
     chat.append({"role": "user", "content": message.text})
     async def status_callback(status_text):
-        await update_status(chat_id, draft_id, status_text)
+        await update_status(chat_id, draft_id, status_text,message_thread_id=message_thread_id)
 
     await status_callback("думаю")
     
@@ -429,7 +386,7 @@ async def send_message(message):
         now = time.time()
         if now - last > 0.35:
             try:
-                await bot.send_message_draft(chat_id, draft_id, full_text+"▌")
+                await bot.send_message_draft(chat_id, draft_id, full_text+"▌",message_thread_id=message_thread_id)
                 last = now
             except Exception:
                 pass
@@ -437,16 +394,17 @@ async def send_message(message):
     if not full_text.strip():
         await bot.send_message(
             message.chat.id,
-            "Не удалось получить ответ от модели. Попробуйте ещё раз."
+            "Не удалось получить ответ от модели. Попробуйте ещё раз.",
+            message_thread_id=message.message_thread_id
         )
         return
                 
     clt = await clean_for_tts(full_text)
     await asyncio.to_thread(tts.gen, clt)
     voice_data = await read_voice_file()
-    await bot.send_voice(message.chat.id, voice_data)
+    await bot.send_voice(message.chat.id, voice_data, message_thread_id=message.message_thread_id)
 
-    await bot.send_message(message.chat.id, full_text)
+    await bot.send_message(message.chat.id, full_text, message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
     chat, summary = await conchecker(10, summary, chat)
     await save_history(chat, summary)
@@ -456,6 +414,7 @@ async def photo_answer(message):
     chat, summary = await load_or_create_chat()
     chat_id = message.chat.id
     draft_id = message.chat.id
+    message_thread_id = message.message_thread_id
     caption = message.caption if message.caption else None
     photo_file = await bot.get_file(message.photo[-1].file_id)
     photo_bytes = await bot.download_file(photo_file.file_path)
@@ -476,7 +435,7 @@ async def photo_answer(message):
     ]}]
 
     async def status_callback(status_text):
-        await update_status(chat_id, draft_id, status_text)
+        await update_status(chat_id, draft_id, status_text,message_thread_id=message_thread_id)
     await status_callback("анализирую изображение")
 
     try:
@@ -493,7 +452,7 @@ async def photo_answer(message):
             now = time.time()
             if now - last > 0.35:
                 try:
-                    await bot.send_message_draft(chat_id, draft_id, full_text+"▌")
+                    await bot.send_message_draft(chat_id, draft_id, full_text+"▌",message_thread_id=message_thread_id)
                     last = now
                 except Exception:
                     pass
@@ -502,8 +461,8 @@ async def photo_answer(message):
         await asyncio.to_thread(tts.gen, clt)
 
         voice_data = await read_voice_file()
-        await bot.send_voice(message.chat.id, voice_data)
-        await bot.send_message(message.chat.id, full_text)
+        await bot.send_voice(message.chat.id, voice_data, message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, full_text, message_thread_id=message.message_thread_id)
         chat.append({
             "role": "user",
             "content": f"Пользователь отправил изображение {caption}"
@@ -518,15 +477,16 @@ async def photo_answer(message):
         await save_history(chat, summary)
     except Exception:
         traceback.print_exc()
-        await bot.send_message(message.chat.id, 'ошибка при обработке изображения')
+        await bot.send_message(message.chat.id, 'ошибка при обработке изображения', message_thread_id=message.message_thread_id)
 
 @bot.message_handler(content_types=['voice'])
 async def voice_answer(message):
     chat, summary = await load_or_create_chat()
     chat_id = message.chat.id
     draft_id = message.chat.id
+    message_thread_id = message.message_thread_id
     async def status_callback(status_text):
-        await update_status(chat_id, draft_id, status_text)
+        await update_status(chat_id, draft_id, status_text,message_thread_id=message_thread_id)
     await status_callback("обрабатываю голосовое сообщение")
 
     voice_file = await bot.get_file(message.voice.file_id)
@@ -550,7 +510,7 @@ async def voice_answer(message):
         now = time.time()
         if now - last > 0.35:
             try:
-                await bot.send_message_draft(chat_id, draft_id, full_text+"▌")
+                await bot.send_message_draft(chat_id, draft_id, full_text+"▌",message_thread_id=message_thread_id)
                 last = now
             except Exception:
                 pass
