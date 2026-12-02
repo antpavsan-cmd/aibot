@@ -15,6 +15,7 @@ import traceback
 import json, os
 import aiofiles
 from dotenv import load_dotenv
+from formatter import format_text
 
 load_dotenv(".env")
 TOKEN = os.getenv("TELEGRAM_TOKEN")
@@ -82,6 +83,23 @@ system_prompt = f"""Ты — интеллектуальный ассистент
 - Если запрос неоднозначен, при необходимости задай уточняющий вопрос.
 - Не пересказывай сводку пользователю без необходимости.
 - Отвечай по существу, учитывая контекст разговора.
+
+ФОРМАТИРОВАНИЕ ОТВЕТОВ:
+
+- Используй стандартный Markdown для форматирования текста.
+- Для выделения важных фрагментов используй **жирный текст**.
+- Для акцентов используй *курсив*.
+- Для зачёркнутого текста используй ~~текст~~.
+- Для встроенного кода используй `одинарные обратные кавычки`.
+- Для блоков кода используй тройные обратные кавычки с указанием языка программирования.
+- Используй заголовки Markdown (#, ##, ###) для структурирования длинных ответов.
+- Для перечислений используй маркированные (-) или нумерованные списки.
+- Для цитат используй >.
+- Не используй Markdown-таблицы, поскольку Telegram не поддерживает их отображение.
+- Не оборачивай весь ответ в Markdown-блок кода.
+- Не используй HTML-теги для форматирования.
+- Не злоупотребляй форматированием: выделяй только действительно важные фрагменты.
+- Сохраняй обычный текст, если дополнительное форматирование не требуется.
 """
 
 
@@ -284,17 +302,17 @@ async def clean_for_tts(text):
 
 @bot.message_handler(commands=['start'])
 async def start_message(message):
-    await bot.send_message(message.chat.id, 'ехала', message_thread_id=message.message_thread_id)
+    await bot.send_message(message.chat.id, 'ехала', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
 @bot.message_handler(commands=['change_model'])
 async def change_model(message):
     global model_name
     if model_name == MODEL_NAME1:
         model_name = MODEL_NAME2
-        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME2}', message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME2}', parse_mode="HTML", message_thread_id=message.message_thread_id)
     else:
         model_name = MODEL_NAME1
-        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME1}', message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME1}', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
 @bot.message_handler(commands=['search'])
 async def search_mes(message):
@@ -303,7 +321,7 @@ async def search_mes(message):
     query = message.text.partition(' ')[2].strip()
     
     if not query:
-        await bot.send_message(message.chat.id, 'напиши запрос после /search', message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, 'Напиши запрос после /search', parse_mode="HTML", message_thread_id=message.message_thread_id)
         return
         
     chat.append({"role": "user", "content": query})
@@ -313,7 +331,7 @@ async def search_mes(message):
         results = await asyncio.to_thread(websearch.search_web, search_query)
         
         if not results:
-            await bot.send_message(message.chat.id, 'не нашлось ничего', message_thread_id=message.message_thread_id)
+            await bot.send_message(message.chat.id, 'Результатов не найдено.', parse_mode="HTML", message_thread_id=message.message_thread_id)
             return
             
         search_context = '\n\n'.join(results)
@@ -351,11 +369,11 @@ async def search_mes(message):
 
         voice_data = await read_voice_file()
         await bot.send_voice(message.chat.id, voice_data, message_thread_id=message.message_thread_id)
-        await bot.send_message(message.chat.id, ai_response_text, message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, ai_response_text, parse_mode="HTML", message_thread_id=message.message_thread_id)
         chat, summary = await conchecker(10, summary, chat)
     except Exception:
         traceback.print_exc()
-        await bot.send_message(message.chat.id, 'ошибка', message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, 'ошибка', parse_mode="HTML", message_thread_id=message.message_thread_id)
         
     await save_history(chat, summary)
 
@@ -363,7 +381,7 @@ async def search_mes(message):
 async def clear_mem(message):
     if os.path.exists(memory):
         os.remove(memory)
-    await bot.send_message(message.chat.id, 'Память успешно стерта!', message_thread_id=message.message_thread_id)
+    await bot.send_message(message.chat.id, 'Память успешно стерта!', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
 @bot.message_handler(func=lambda message: True)
 async def send_message(message):
@@ -374,7 +392,7 @@ async def send_message(message):
     
     chat.append({"role": "user", "content": message.text})
     async def status_callback(status_text):
-        await update_status(chat_id, draft_id, status_text,message_thread_id=message_thread_id)
+        await update_status(chat_id, draft_id, status_text, message_thread_id=message_thread_id)
 
     await status_callback("думаю")
     
@@ -395,6 +413,7 @@ async def send_message(message):
         await bot.send_message(
             message.chat.id,
             "Не удалось получить ответ от модели. Попробуйте ещё раз.",
+            parse_mode="HTML",
             message_thread_id=message.message_thread_id
         )
         return
@@ -403,8 +422,9 @@ async def send_message(message):
     await asyncio.to_thread(tts.gen, clt)
     voice_data = await read_voice_file()
     await bot.send_voice(message.chat.id, voice_data, message_thread_id=message.message_thread_id)
+    htext = format_text(full_text)
 
-    await bot.send_message(message.chat.id, full_text, message_thread_id=message.message_thread_id)
+    await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
     chat, summary = await conchecker(10, summary, chat)
     await save_history(chat, summary)
@@ -462,7 +482,8 @@ async def photo_answer(message):
 
         voice_data = await read_voice_file()
         await bot.send_voice(message.chat.id, voice_data, message_thread_id=message.message_thread_id)
-        await bot.send_message(message.chat.id, full_text, message_thread_id=message.message_thread_id)
+        htext = format_text(full_text)
+        await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
         chat.append({
             "role": "user",
             "content": f"Пользователь отправил изображение {caption}"
@@ -477,7 +498,7 @@ async def photo_answer(message):
         await save_history(chat, summary)
     except Exception:
         traceback.print_exc()
-        await bot.send_message(message.chat.id, 'ошибка при обработке изображения', message_thread_id=message.message_thread_id)
+        await bot.send_message(message.chat.id, 'ошибка при обработке изображения', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
 @bot.message_handler(content_types=['voice'])
 async def voice_answer(message):
@@ -520,7 +541,8 @@ async def voice_answer(message):
     voice_data = await read_voice_file()
     await bot.send_voice(message.chat.id, voice_data)
 
-    await bot.send_message(message.chat.id, full_text)
+    htext = format_text(full_text)
+    await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
     chat, summary = await conchecker(10, summary, chat)
     await save_history(chat, summary)
