@@ -1,0 +1,44 @@
+{
+	"folders": {},
+	"connections": {
+		"postgres-jdbc-1a289260fb7-3bc9c55691511055": {
+			"provider": "postgresql",
+			"driver": "postgres-jdbc",
+			"name": "PostgreSQL@localhost",
+			"save-password": true,
+			"configuration": {
+				"host": "localhost",
+				"port": "5432",
+				"database": "aibot",
+				"url": "jdbc:postgresql://localhost:5432/aibot",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"provider-properties": {
+					"@dbeaver-show-non-default-db@": "false"
+				},
+				"auth-model": "native"
+			}
+		}
+	},
+	"virtual-models": {"postgres-jdbc-1a289260fb7-3bc9c55691511055":{"aibot":{"public":{"@properties":{"erd.diagram.state":{"serialized":"\u003cdiagram version\u003d\"1\" name\u003d\"empty\" time\u003d\"202612181738\"\u003e\u003centities\u003e\u003cdata-source id\u003d\"postgres-jdbc-1a289260fb7-3bc9c55691511055\"\u003e\u003centity id\u003d\"1\" name\u003d\"global_memories\" fq-name\u003d\"public.global_memories\" order\u003d\"0\" border-width\u003d\"3\" x\u003d\"371\" y\u003d\"432\"\u003e\u003cpath name\u003d\"public\"/\u003e\u003cpath name\u003d\"aibot\"/\u003e\u003c/entity\u003e\u003centity id\u003d\"2\" name\u003d\"messages\" fq-name\u003d\"public.messages\" order\u003d\"1\" x\u003d\"40\" y\u003d\"40\"\u003e\u003cpath name\u003d\"public\"/\u003e\u003cpath name\u003d\"aibot\"/\u003e\u003c/entity\u003e\u003centity id\u003d\"3\" name\u003d\"summaries\" fq-name\u003d\"public.summaries\" order\u003d\"2\" x\u003d\"40\" y\u003d\"264\"\u003e\u003cpath name\u003d\"public\"/\u003e\u003cpath name\u003d\"aibot\"/\u003e\u003c/entity\u003e\u003centity id\u003d\"4\" name\u003d\"thread_memories\" fq-name\u003d\"public.thread_memories\" order\u003d\"3\" x\u003d\"431\" y\u003d\"78\"\u003e\u003cpath name\u003d\"public\"/\u003e\u003cpath name\u003d\"aibot\"/\u003e\u003c/entity\u003e\u003centity id\u003d\"5\" name\u003d\"threads\" fq-name\u003d\"public.threads\" order\u003d\"4\" x\u003d\"232\" y\u003d\"284\"\u003e\u003cpath name\u003d\"public\"/\u003e\u003cpath name\u003d\"aibot\"/\u003e\u003c/entity\u003e\u003c/data-source\u003e\u003c/entities\u003e\u003crelations\u003e\u003crelation name\u003d\"messages_thread_id_fkey\" fq-name\u003d\"public.messages.messages_thread_id_fkey\" type\u003d\"fk\" pk-ref\u003d\"5\" fk-ref\u003d\"2\"/\u003e\u003crelation name\u003d\"summaries_thread_id_fkey\" fq-name\u003d\"public.summaries.summaries_thread_id_fkey\" type\u003d\"fk\" pk-ref\u003d\"5\" fk-ref\u003d\"3\"/\u003e\u003crelation name\u003d\"thread_memories_thread_id_fkey\" fq-name\u003d\"public.thread_memories.thread_memories_thread_id_fkey\" type\u003d\"fk\" pk-ref\u003d\"5\" fk-ref\u003d\"4\"/\u003e\u003c/relations\u003e\u003c/diagram\u003e"}}}}}},
+	"connection-types": {
+		"dev": {
+			"name": "Development",
+			"color": "255,255,255",
+			"colorDark": "255,255,255",
+			"description": "Regular development database",
+			"auto-commit": true,
+			"confirm-execute": false,
+			"confirm-data-change": false,
+			"smart-commit": false,
+			"smart-commit-recover": true,
+			"auto-close-transactions": true,
+			"close-transactions-period": 1800,
+			"auto-close-connections": true,
+			"close-connections-period": 14400,
+			"security": {
+				"permission-restrictions": []
+			}
+		}
+	}
+}

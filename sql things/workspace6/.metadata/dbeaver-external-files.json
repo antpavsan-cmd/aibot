@@ -1,0 +1,16 @@
+{
+  "C:\\Users\\Anton\\aibot\\sql things\\Script-2.sql": {
+    "default-schema": "aibot",
+    "sql-editor-project-id": "General",
+    "sql-editor-data-source-id": "postgres-jdbc-1a289260fb7-3bc9c55691511055",
+    "default-datasource": "postgres-jdbc-1a289260fb7-3bc9c55691511055",
+    "default-catalog": "aibot"
+  },
+  "C:\\Users\\Anton\\aibot\\sql things\\create.sql": {
+    "default-schema": "postgres",
+    "sql-editor-project-id": "General",
+    "sql-editor-data-source-id": "postgres-jdbc-1a288c14073-20a5d83f5ff6f35e",
+    "default-datasource": "postgres-jdbc-1a288c14073-20a5d83f5ff6f35e",
+    "default-catalog": "postgres"
+  }
+}

@@ -4,12 +4,10 @@ from openai import AsyncOpenAI
 from telebot.async_telebot import AsyncTeleBot as t
 from test_cuda import CUDA_DLL_PATH
 import tts
-import websearch 
 from mcp_client import MCPManager
 import stt
 import re
 from datetime import datetime
-import reforma
 import time
 import traceback
 import json, os
@@ -22,8 +20,8 @@ TOKEN = os.getenv("TELEGRAM_TOKEN")
 bot = t(TOKEN)
 today = datetime.now().strftime("%d.%m.%Y")
 mcp_manager = MCPManager()
-ai_client = AsyncOpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
-MODEL_NAME1 = "qwen3.8-27b"
+ai_client = AsyncOpenAI(base_url="http://localhost:8080/v1", api_key="lm-studio")
+MODEL_NAME1 = "qwen4-35b-a3b-balanced"
 MODEL_NAME2 = "qwen/qwen3.5-9b"
 model_name = MODEL_NAME2
 
@@ -207,6 +205,9 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
             full_response = ""
 
             async for chunk in stream:
+                print("\n--- RAW LLM CHUNK ---")
+                print(chunk.model_dump_json(indent=2))
+                print("---------------------", flush=True)
                 delta = chunk.choices[0].delta
 
                 if getattr(delta, "content", None):
@@ -313,69 +314,6 @@ async def change_model(message):
     else:
         model_name = MODEL_NAME1
         await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME1}', parse_mode="HTML", message_thread_id=message.message_thread_id)
-
-@bot.message_handler(commands=['search'])
-async def search_mes(message):
-    chat, summary = await load_or_create_chat()
-    await bot.send_message_draft(message.chat.id, message.chat.id, "ща все будет", message_thread_id=message.message_thread_id)
-    query = message.text.partition(' ')[2].strip()
-    
-    if not query:
-        await bot.send_message(message.chat.id, 'Напиши запрос после /search', parse_mode="HTML", message_thread_id=message.message_thread_id)
-        return
-        
-    chat.append({"role": "user", "content": query})
-    try:
-        today = datetime.now().strftime('%d.%m.%Y')
-        search_query = await asyncio.to_thread(reforma.reform, query, today)
-        results = await asyncio.to_thread(websearch.search_web, search_query)
-        
-        if not results:
-            await bot.send_message(message.chat.id, 'Результатов не найдено.', parse_mode="HTML", message_thread_id=message.message_thread_id)
-            return
-            
-        search_context = '\n\n'.join(results)
-        history = chat_to_text(chat)
-        
-        prompt_text = (
-            f'история чата: {history}.\n'
-            'Ты анализируешь результаты интернет-поиска.\n'
-            'Отвечай на вопрос на основе найденных источников.\n\n'
-            'Правила:\n'
-            '1. Отдавай приоритет официальным сайтам разработчиков.\n'
-            '2. Не считай старые статьи актуальными без проверки даты.\n'
-            '3. Не используй неофициальные сайты как подтверждение официальных заявлений.\n'
-            '4. Если источники противоречат друг другу, укажи это.\n'
-            '5. Если информации недостаточно, честно скажи об этом.\n'
-            '6. Не выдумывай даты, версии и факты.\n'
-            f'7. Сегодняшняя дата: {today}. \n'
-            '8. Приводи ссылки на использованные источники.\n\n'
-            f'Вопрос: {query}\n\n'
-            f'Результаты поиска:\n{search_context}'
-        )
-       
-        ai_response_text = ""
-        async for chunk in streamfrom(
-            [{"role": "user", "content": prompt_text}],
-            allow_tools=False,
-            summary=summary
-        ):
-            ai_response_text += chunk
-            
-        chat.append({"role": "assistant", "content": ai_response_text})
-
-        clt = await clean_for_tts(ai_response_text)
-        await asyncio.to_thread(tts.gen, clt)
-
-        voice_data = await read_voice_file()
-        await bot.send_voice(message.chat.id, voice_data, message_thread_id=message.message_thread_id)
-        await bot.send_message(message.chat.id, ai_response_text, parse_mode="HTML", message_thread_id=message.message_thread_id)
-        chat, summary = await conchecker(10, summary, chat)
-    except Exception:
-        traceback.print_exc()
-        await bot.send_message(message.chat.id, 'ошибка', parse_mode="HTML", message_thread_id=message.message_thread_id)
-        
-    await save_history(chat, summary)
 
 @bot.message_handler(commands=['clear'])
 async def clear_mem(message):
