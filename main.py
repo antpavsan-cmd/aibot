@@ -14,6 +14,11 @@ import json, os
 import aiofiles
 from dotenv import load_dotenv
 from formatter import format_text
+from tool_calls import (
+    StreamingToolCallFilter,
+    coerce_tool_arguments,
+    strip_tool_call_markup,
+)
 
 load_dotenv(".env")
 TOKEN = os.getenv("TELEGRAM_TOKEN")
@@ -181,6 +186,9 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
             )
         })
     tool_rounds = 0
+    known_tools = {
+        tool["function"]["name"] for tool in mcp_manager.mcp2openai()
+    }
 
     try:
         while True:
@@ -195,6 +203,8 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
             if allow_tools and tool_rounds < 8:
                 request["tools"] = mcp_manager.mcp2openai()
                 request["tool_choice"] = "auto"
+            # иначе: инструменты не передаём и текстовые вызовы не исполняем,
+            # чтобы не уйти в бесконечный цикл вызовов
 
             print("ДОСТУПНЫЕ ИНСТРУМЕНТЫ:")
             print([tool["function"]["name"] for tool in request.get("tools", [])])
@@ -203,6 +213,11 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
 
             tool_calls = {}
             full_response = ""
+            tools_enabled = allow_tools and tool_rounds < 8
+            # Модель может прислать вызов инструмента текстом в delta.content
+            # (<tool_call>{"name": ...}</tool_call>). Такой текст нельзя
+            # отдавать пользователю — фильтр вырезает его по пути.
+            text_filter = StreamingToolCallFilter(known_tools)
 
             async for chunk in stream:
                 print("\n--- RAW LLM CHUNK ---")
@@ -211,8 +226,10 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
                 delta = chunk.choices[0].delta
 
                 if getattr(delta, "content", None):
-                    full_response += delta.content
-                    yield delta.content
+                    safe_chunk = text_filter.feed(delta.content)
+                    if safe_chunk:
+                        full_response += safe_chunk
+                        yield safe_chunk
 
                 for fragment in getattr(delta, "tool_calls", []) or []:
                     index = fragment.index
@@ -235,6 +252,30 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
                         if getattr(function_obj, "arguments", None):
                             tool_calls[index]["arguments"] += function_obj.arguments
 
+            # Дописываем «хвост», который фильтр придерживал до конца стрима.
+            tail = text_filter.flush()
+            if tail:
+                full_response += tail
+                yield tail
+
+            # Раз вызов найден в тексте, пользователю его отдавать нельзя:
+            # ответ будет сформирован после выполнения инструментов.
+            if text_filter.calls and tools_enabled:
+                print(f"Текстовые tool call'ы в ответе: {text_filter.calls}")
+                for call in text_filter.calls:
+                    index = max(tool_calls, default=-1) + 1
+                    tool_calls[index] = {
+                        "id": f"call_text_{tool_rounds}_{index}",
+                        "name": call["name"],
+                        "arguments": json.dumps(call["arguments"], ensure_ascii=False)
+                    }
+            elif text_filter.calls:
+                # Инструменты отключены — вызов не выполняем, но и не показываем.
+                print(
+                    "Текстовый tool call отброшен, инструменты отключены: "
+                    f"{[call['name'] for call in text_filter.calls]}"
+                )
+
             if not tool_calls:
                 break
 
@@ -244,7 +285,11 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
                 "tool_calls": []
             }
 
-            for tool in tool_calls.values():
+            for index, tool in sorted(tool_calls.items()):
+                if not tool["id"]:
+                    # Некоторые серверы присылают вызов без id — без него
+                    # API не примет следующий запрос с ролью tool.
+                    tool["id"] = f"call_{tool_rounds}_{index}"
                 assistant_message["tool_calls"].append({
                     "id": tool["id"],
                     "type": "function",
@@ -259,7 +304,7 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
 
             for tool in tool_calls.values():
                 try:
-                    function_args = json.loads(tool["arguments"])
+                    function_args = coerce_tool_arguments(tool["arguments"])
                     function_name = tool["name"]
                     if status_callback:
                         await status_callback("выполняю инструмент")
@@ -297,6 +342,7 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
             print(f"Ответ сервера:{exc.response.text}")
 
 async def clean_for_tts(text):
+    text = strip_tool_call_markup(text)
     text = re.sub(r'https?://\S+|www\.\S+', '', text)
     text = re.sub(r'\s+', ' ', text)
     return text.strip()
@@ -356,6 +402,7 @@ async def send_message(message):
         )
         return
                 
+    full_text = strip_tool_call_markup(full_text)
     clt = await clean_for_tts(full_text)
     await asyncio.to_thread(tts.gen, clt)
     voice_data = await read_voice_file()
@@ -415,6 +462,7 @@ async def photo_answer(message):
                 except Exception:
                     pass
 
+        full_text = strip_tool_call_markup(full_text)
         clt = await clean_for_tts(full_text)
         await asyncio.to_thread(tts.gen, clt)
 
@@ -474,6 +522,7 @@ async def voice_answer(message):
             except Exception:
                 pass
 
+    full_text = strip_tool_call_markup(full_text)
     clt = await clean_for_tts(full_text)
     await asyncio.to_thread(tts.gen, clt)
     voice_data = await read_voice_file()
