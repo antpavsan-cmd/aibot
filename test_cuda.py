@@ -8,7 +8,6 @@ os.environ["PATH"] = CUDA_DLL_PATH + os.pathsep + os.environ["PATH"]
 from openai import AsyncOpenAI
 from telebot.async_telebot import AsyncTeleBot
 import tts
-import websearch
 import stt
 
 async def main():

@@ -1,0 +1,2209 @@
+!SESSION 2026-12-18 15:25:12.071 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=25.0.5.1
+java.vendor=Microsoft
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en
+Framework arguments:  -eclipse.keyring C:\Users\Anton\AppData\Roaming\DBeaverData\secure\secure_storage
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -eclipse.keyring C:\Users\Anton\AppData\Roaming\DBeaverData\secure\secure_storage
+
+!ENTRY org.eclipse.ui 2 0 2026-12-18 15:25:14.427
+!MESSAGE Warnings while parsing the images from the 'org.eclipse.ui.commandImages' extension point.
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-18 15:25:14.427
+!MESSAGE Cannot bind to an undefined command: plug-in='org.jkiss.dbeaver.ui.app.standalone', id='org.eclipse.equinox.p2.ui.sdk.update'
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-18 15:25:14.427
+!MESSAGE Cannot bind to an undefined command: plug-in='org.jkiss.dbeaver.ui.app.standalone', id='org.eclipse.equinox.p2.ui.sdk.install'
+
+!ENTRY org.eclipse.ui 2 2 2026-12-18 15:25:31.530
+!MESSAGE Invalid preference category path: org.eclipse.debug.ui.ConsolePreferencePage (bundle: org.eclipse.ui.console, page: org.eclipse.ui.internal.console.ansi.preferences.AnsiConsolePreferencePage)
+!SESSION 2026-12-18 15:43:41.896 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=25.0.5.1
+java.vendor=Microsoft
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en
+Framework arguments:  -eclipse.keyring C:\Users\Anton\AppData\Roaming\DBeaverData\secure\secure_storage
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -eclipse.keyring C:\Users\Anton\AppData\Roaming\DBeaverData\secure\secure_storage
+
+!ENTRY org.eclipse.core.resources 2 10035 2026-12-18 15:43:43.086
+!MESSAGE The workspace exited with unsaved changes in the previous session; refreshing workspace to recover changes.
+
+!ENTRY org.eclipse.ui 2 0 2026-12-18 15:43:43.610
+!MESSAGE Warnings while parsing the images from the 'org.eclipse.ui.commandImages' extension point.
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-18 15:43:43.610
+!MESSAGE Cannot bind to an undefined command: plug-in='org.jkiss.dbeaver.ui.app.standalone', id='org.eclipse.equinox.p2.ui.sdk.update'
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-18 15:43:43.610
+!MESSAGE Cannot bind to an undefined command: plug-in='org.jkiss.dbeaver.ui.app.standalone', id='org.eclipse.equinox.p2.ui.sdk.install'
+
+!ENTRY org.eclipse.ui 2 2 2026-12-18 15:43:44.688
+!MESSAGE Invalid preference category path: org.eclipse.debug.ui.ConsolePreferencePage (bundle: org.eclipse.ui.console, page: org.eclipse.ui.internal.console.ansi.preferences.AnsiConsolePreferencePage)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:44:34.309
+!MESSAGE No active connection
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 15:45:22.716
+!MESSAGE Can't load driver properties
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 15:45:22.716
+!MESSAGE Error creating driver 'PostgreSQL' instance.
+Most likely required jar files are missing.
+You should configure jars in driver settings.
+
+Reason: can't load driver class 'org.postgresql.Driver'
+!SUBENTRY 2 org.jkiss.dbeaver.model 2 0 2026-12-18 15:45:22.716
+!MESSAGE Class not found: org.postgresql.Driver
+!STACK 0
+java.lang.ClassNotFoundException: org.postgresql.Driver
+	at java.base/java.net.URLClassLoader.findClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Unknown Source)
+	at org.jkiss.dbeaver.registry.driver.DriverLoaderDescriptor.loadDriver(DriverLoaderDescriptor.java:175)
+	at org.jkiss.dbeaver.registry.driver.DriverLoaderDescriptor.loadDriver(DriverLoaderDescriptor.java:152)
+	at org.jkiss.dbeaver.registry.driver.DriverLoaderDescriptor.getDriverInstance(DriverLoaderDescriptor.java:120)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCDataSourceProvider.getConnectionProperties(JDBCDataSourceProvider.java:67)
+	at org.jkiss.dbeaver.ui.dialogs.connection.ConnectionPropertiesControl.loadDriverProperties(ConnectionPropertiesControl.java:175)
+	at org.jkiss.dbeaver.ui.dialogs.connection.ConnectionPropertiesControl.makeProperties(ConnectionPropertiesControl.java:86)
+	at org.jkiss.dbeaver.ui.dialogs.connection.DriverPropertiesDialogPage.lambda$setVisible$0(DriverPropertiesDialogPage.java:94)
+	at org.jkiss.dbeaver.runtime.RunnableContextDelegate.lambda$run$0(RunnableContextDelegate.java:41)
+	at org.eclipse.jface.operation.ModalContext$ModalContextThread.run(ModalContext.java:123)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:45:30.541
+!MESSAGE No active connection
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:45:59.493
+!MESSAGE Connection refused: getsockopt
+!STACK 0
+java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+	at java.base/java.net.SocksSocketImpl.connect(Unknown Source)
+	at java.base/java.net.Socket.connect(Unknown Source)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.access$100(Driver.java:70)
+	at org.postgresql.Driver$ConnectTask.lambda$new$0(Driver.java:359)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at org.postgresql.Driver$ConnectTask.run(Driver.java:370)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:46:31.794
+!MESSAGE Connection refused: getsockopt
+!STACK 0
+java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+	at java.base/java.net.SocksSocketImpl.connect(Unknown Source)
+	at java.base/java.net.Socket.connect(Unknown Source)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.access$100(Driver.java:70)
+	at org.postgresql.Driver$ConnectTask.lambda$new$0(Driver.java:359)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at org.postgresql.Driver$ConnectTask.run(Driver.java:370)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:46:47.174
+!MESSAGE Connection refused: getsockopt
+!STACK 0
+java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+	at java.base/java.net.SocksSocketImpl.connect(Unknown Source)
+	at java.base/java.net.Socket.connect(Unknown Source)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.access$100(Driver.java:70)
+	at org.postgresql.Driver$ConnectTask.lambda$new$0(Driver.java:359)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at org.postgresql.Driver$ConnectTask.run(Driver.java:370)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:47:18.764
+!MESSAGE Connection refused: getsockopt
+!STACK 0
+java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(Unknown Source)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source)
+	at java.base/java.net.SocksSocketImpl.connect(Unknown Source)
+	at java.base/java.net.Socket.connect(Unknown Source)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.access$100(Driver.java:70)
+	at org.postgresql.Driver$ConnectTask.lambda$new$0(Driver.java:359)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at org.postgresql.Driver$ConnectTask.run(Driver.java:370)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 15:53:24.292
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 15:53:24.292
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMainContext$0(JDBCRemoteInstance.java:106)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMainContext(JDBCRemoteInstance.java:105)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:239)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 15:53:24.324
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 15:53:24.324
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMetaContext$0(JDBCRemoteInstance.java:133)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMetaContext(JDBCRemoteInstance.java:132)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:240)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 15:54:00.289
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 15:54:00.294
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 15:54:00.364
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:54:00.597
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 15:54:00.597
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 15:54:00.597
+!MESSAGE ОШИБКА: база данных "aibot" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: база данных "aibot" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 15:55:54.631
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 15:55:54.707
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 15:55:54.707
+!MESSAGE ОШИБКА: база данных "aibot" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: база данных "aibot" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:00:42.915
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 16:00:43.010
+!MESSAGE SQL Error [42704]: ОШИБКА: тип "timestampz" не существует
+  Position: 93
+
+Error position: line: 5 pos: 92
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 16:00:43.010
+!MESSAGE SQL Error [42704]: ОШИБКА: тип "timestampz" не существует
+  Position: 93
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 16:00:43.010
+!MESSAGE ОШИБКА: тип "timestampz" не существует
+  Position: 93
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: тип "timestampz" не существует
+  Position: 93
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:01:11.319
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 16:01:11.390
+!MESSAGE SQL Error [42704]: ОШИБКА: тип "timestampz" не существует
+  Position: 93
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 16:01:11.390
+!MESSAGE ОШИБКА: тип "timestampz" не существует
+  Position: 93
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: тип "timestampz" не существует
+  Position: 93
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:01:34.300
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:01:34.307
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:01:34.309
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:01:34.311
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@8459ecd' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:04:36.546
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:05:45.293
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 16:05:45.372
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "threads" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 16:05:45.372
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "threads" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 16:05:45.372
+!MESSAGE ОШИБКА: отношение "threads" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "threads" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:07:24.595
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:07:24.599
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:07:24.601
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:07:24.601
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@5c89d6b2' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:07:30.416
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:07:30.418
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:08:04.370
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 16:08:04.416
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "database")
+  Position: 8
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 16:08:04.416
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "database")
+  Position: 8
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "database")
+  Position: 8
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:09:34.110
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 16:09:34.169
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 22
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 16:09:34.169
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 22
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 22
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:09:49.143
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:09:49.180
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@6fba2984' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:10:00.646
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:31:08.924
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:31:08.950
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:31:08.953
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:31:08.954
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@73819129' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:32:16.485
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:43:19.290
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 16:43:19.361
+!MESSAGE SQL Error [42P01]: ОШИБКА: отношение "summaries" не существует
+  Position: 15
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 16:43:19.361
+!MESSAGE ОШИБКА: отношение "summaries" не существует
+  Position: 15
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "summaries" не существует
+  Position: 15
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:43:33.637
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:43:33.644
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:43:33.646
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:43:33.647
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@14ff2e54' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:43:38.152
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:50:07.525
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:50:07.532
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:50:07.533
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:50:07.534
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@3f509dff' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:50:10.360
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:52:47.563
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:52:47.574
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:52:47.576
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:52:47.577
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@1d913d2a' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:52:50.720
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:59:58.348
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pc.oid,pc.relname,pc.relnamespace,pc.relkind FROM pg_catalog.pg_class pc WHERE pc.relkind in('r','v','m','f','p') AND pc.relname ILIKE ? AND pc.relnamespace IN (?,?,?) ORDER BY pc.relname LIMIT 10]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:59:58.350
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pp.oid as poid, pp.* FROM pg_catalog.pg_proc pp WHERE pp.proname ILIKE ? AND pp.pronamespace IN (?,?,?) ORDER BY pp.proname LIMIT 10]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:59:59.172
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pc.oid,pc.relname,pc.relnamespace,pc.relkind FROM pg_catalog.pg_class pc WHERE pc.relkind in('r','v','m','f','p') AND pc.relname ILIKE ? AND pc.relnamespace IN (?,?,?) ORDER BY pc.relname LIMIT 10]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 16:59:59.173
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pp.oid as poid, pp.* FROM pg_catalog.pg_proc pp WHERE pp.proname ILIKE ? AND pp.pronamespace IN (?,?,?) ORDER BY pp.proname LIMIT 10]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:00:27.179
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:00:27.250
+!MESSAGE SQL Error [42703]: ОШИБКА: столбец "is_active" не существует
+  Position: 85
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:00:27.250
+!MESSAGE ОШИБКА: столбец "is_active" не существует
+  Position: 85
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: столбец "is_active" не существует
+  Position: 85
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:00:55.823
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pc.oid,pc.relname,pc.relnamespace,pc.relkind FROM pg_catalog.pg_class pc WHERE pc.relkind in('r','v','m','f','p') AND pc.relname ILIKE ? AND pc.relnamespace IN (?,?,?) ORDER BY pc.relname LIMIT 10]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:00:55.826
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pp.oid as poid, pp.* FROM pg_catalog.pg_proc pp WHERE pp.proname ILIKE ? AND pp.pronamespace IN (?,?,?) ORDER BY pp.proname LIMIT 9]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:00:58.513
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pc.oid,pc.relname,pc.relnamespace,pc.relkind FROM pg_catalog.pg_class pc WHERE pc.relkind in('r','v','m','f','p') AND pc.relname ILIKE ? AND pc.relnamespace IN (?,?,?) ORDER BY pc.relname LIMIT 10]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:00:58.514
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT pp.oid as poid, pp.* FROM pg_catalog.pg_proc pp WHERE pp.proname ILIKE ? AND pp.pronamespace IN (?,?,?) ORDER BY pp.proname LIMIT 10]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:04.783
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:04.787
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:04.789
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:04.789
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@2dd8a2d3' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:18.251
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:18.254
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:18.255
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:18.256
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@3282e944' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:23.622
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:01:23.624
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:04:54.487
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:04:54.493
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:04:54.495
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:04:54.496
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@756b5447' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:04:58.125
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:04:58.127
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:07:44.698
+!MESSAGE Index -1 out of bounds for length 1
+!STACK 0
+java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Unknown Source)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Unknown Source)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Unknown Source)
+	at java.base/java.util.Objects.checkIndex(Unknown Source)
+	at java.base/java.util.ArrayList.get(Unknown Source)
+	at org.jkiss.dbeaver.model.stm.LSMInspections.prepareAbstractSyntaxInspection(LSMInspections.java:245)
+	at org.jkiss.dbeaver.model.sql.semantics.completion.SQLQueryCompletionContext.prepareCompletionContext(SQLQueryCompletionContext.java:1680)
+	at org.jkiss.dbeaver.ui.editors.sql.semantics.SQLBackgroundParsingJob.obtainCompletionContext(SQLBackgroundParsingJob.java:442)
+	at org.jkiss.dbeaver.ui.editors.sql.SQLEditorBase.obtainCompletionContext(SQLEditorBase.java:241)
+	at org.jkiss.dbeaver.ui.editors.sql.syntax.SQLCompletionProcessor.lambda$computeCompletionProposals$0(SQLCompletionProcessor.java:193)
+	at org.jkiss.dbeaver.model.sql.semantics.completion.SQLQueryCompletionAnalyzer.run(SQLQueryCompletionAnalyzer.java:73)
+	at org.jkiss.dbeaver.model.sql.semantics.completion.SQLQueryCompletionAnalyzer.run(SQLQueryCompletionAnalyzer.java:44)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.syntax.SQLCompletionProcessor$NewProposalSearchJob.run(SQLCompletionProcessor.java:558)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:07:57.196
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:07:57.257
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 22
+
+Error position: line: 2 pos: 21
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:07:57.257
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 22
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:07:57.257
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 22
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 22
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:08:12.078
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:08:12.190
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@140d825' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:09:06.151
+!MESSAGE Index -1 out of bounds for length 1
+!STACK 0
+java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Unknown Source)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Unknown Source)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Unknown Source)
+	at java.base/java.util.Objects.checkIndex(Unknown Source)
+	at java.base/java.util.ArrayList.get(Unknown Source)
+	at org.jkiss.dbeaver.model.stm.LSMInspections.prepareAbstractSyntaxInspection(LSMInspections.java:245)
+	at org.jkiss.dbeaver.model.sql.semantics.completion.SQLQueryCompletionContext.prepareCompletionContext(SQLQueryCompletionContext.java:1680)
+	at org.jkiss.dbeaver.ui.editors.sql.semantics.SQLBackgroundParsingJob.obtainCompletionContext(SQLBackgroundParsingJob.java:442)
+	at org.jkiss.dbeaver.ui.editors.sql.SQLEditorBase.obtainCompletionContext(SQLEditorBase.java:241)
+	at org.jkiss.dbeaver.ui.editors.sql.syntax.SQLCompletionProcessor.lambda$computeCompletionProposals$0(SQLCompletionProcessor.java:193)
+	at org.jkiss.dbeaver.model.sql.semantics.completion.SQLQueryCompletionAnalyzer.run(SQLQueryCompletionAnalyzer.java:73)
+	at org.jkiss.dbeaver.model.sql.semantics.completion.SQLQueryCompletionAnalyzer.run(SQLQueryCompletionAnalyzer.java:44)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.syntax.SQLCompletionProcessor$NewProposalSearchJob.run(SQLCompletionProcessor.java:558)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:09:20.412
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:09:20.453
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@4ea7bf32' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:09:32.358
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:09:32.434
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "create")
+  Position: 24
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:09:32.434
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "create")
+  Position: 24
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "create")
+  Position: 24
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:06.986
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:10:07.062
+!MESSAGE SQL Error [3D000]: ОШИБКА: база данных "aibot" не существует
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:10:07.062
+!MESSAGE ОШИБКА: база данных "aibot" не существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: база данных "aibot" не существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:15.892
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:15.988
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'org.jkiss.dbeaver.model.impl.local.LocalStatement@5575c661' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:23.745
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:23.745
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMainContext$0(JDBCRemoteInstance.java:106)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMainContext(JDBCRemoteInstance.java:105)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:239)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:23.783
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:23.783
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMetaContext$0(JDBCRemoteInstance.java:133)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMetaContext(JDBCRemoteInstance.java:132)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:240)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:23.804
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:23.806
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.067
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.067
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMainContext$0(JDBCRemoteInstance.java:106)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMainContext(JDBCRemoteInstance.java:105)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:239)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.098
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.098
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMetaContext$0(JDBCRemoteInstance.java:133)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMetaContext(JDBCRemoteInstance.java:132)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:240)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.110
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.111
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.607
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.607
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMainContext$0(JDBCRemoteInstance.java:106)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMainContext(JDBCRemoteInstance.java:105)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:239)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.637
+!MESSAGE Error while initializing context state
+!SUBENTRY 1 org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.637
+!MESSAGE Default context not found
+!STACK 0
+org.jkiss.dbeaver.model.exec.DBCException: Default context not found
+	at org.jkiss.dbeaver.model.DBUtils.openMetaSession(DBUtils.java:2136)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.loadObjects(JDBCObjectCache.java:111)
+	at org.jkiss.dbeaver.model.impl.jdbc.cache.JDBCObjectCache.getAllObjects(JDBCObjectCache.java:76)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.getSchemas(PostgreDatabase.java:710)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.setActiveSchema(PostgreExecutionContext.java:208)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreExecutionContext.refreshDefaults(PostgreExecutionContext.java:188)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeContextState(PostgreDataSource.java:450)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:173)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMetaContext$0(JDBCRemoteInstance.java:133)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMetaContext(JDBCRemoteInstance.java:132)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:240)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.refreshObject(PostgreDataSource.java:535)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.refreshObject(DataSourceDescriptor.java:821)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.lambda$refreshNode$0(DBNDatabaseNode.java:364)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.refreshNode(DBNDatabaseNode.java:363)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.refreshNode(DBNDataSource.java:319)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerRefresh$1.run(NavigatorHandlerRefresh.java:267)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.649
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT reset_val FROM pg_settings WHERE name = 'search_path']' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:26.650
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [SELECT current_schema(),session_user]' open.
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:34.941
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:10:35.015
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "SELECT")
+  Position: 132
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:10:35.015
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "SELECT")
+  Position: 132
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "SELECT")
+  Position: 132
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:10:54.926
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:10:54.986
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "SELECT")
+  Position: 134
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:10:54.986
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "SELECT")
+  Position: 134
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "SELECT")
+  Position: 134
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:11:25.348
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:25.421
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "create")
+  Position: 138
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:25.421
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "create")
+  Position: 138
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "create")
+  Position: 138
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:11:36.374
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:36.454
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "threads" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:36.454
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "threads" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:36.454
+!MESSAGE ОШИБКА: отношение "threads" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "threads" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:11:45.110
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:45.196
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "messages" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:45.196
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "messages" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:45.196
+!MESSAGE ОШИБКА: отношение "messages" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "messages" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:11:50.492
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:50.567
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "summaries" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:50.567
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "summaries" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:50.567
+!MESSAGE ОШИБКА: отношение "summaries" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "summaries" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:11:55.020
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:55.091
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 87
+
+Error position: line: 61 pos: 86
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:55.091
+!MESSAGE SQL Error [42601]: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 87
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:11:55.091
+!MESSAGE ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 87
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: ошибка синтаксиса (примерное положение: "CREATE")
+  Position: 87
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:12:01.228
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:01.303
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "idx_messages_thread_created" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:01.303
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "idx_messages_thread_created" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:01.303
+!MESSAGE ОШИБКА: отношение "idx_messages_thread_created" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "idx_messages_thread_created" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:12:04.657
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:04.722
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "idx_thread_memories_thread_active_created" уже существует
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:04.722
+!MESSAGE ОШИБКА: отношение "idx_thread_memories_thread_active_created" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "idx_thread_memories_thread_active_created" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:12:07.654
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:07.723
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:07.723
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:07.723
+!MESSAGE ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:12:15.835
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:15.899
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "thread_memories" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:15.899
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "thread_memories" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:12:15.899
+!MESSAGE ОШИБКА: отношение "thread_memories" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "thread_memories" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:12:19.379
+!MESSAGE QM session for 'PostgreSQL@localhost - postgres - SQLEditor <Script-1.sql>' is missing in cache. Cannot handle statement 'JDBC Statement [null]' open.
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:19:30.020
+!MESSAGE No active connection
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:19:54.290
+!MESSAGE No active connection
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:20:44.711
+!MESSAGE No active connection
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:22:03.462
+!MESSAGE No active connection
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:23:17.062
+!MESSAGE No active connection
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:24:41.136
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:24:41.136
+!MESSAGE SQL Error [42P07]: ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:24:41.136
+!MESSAGE ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "idx_global_memories_category_created" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:25:18.400
+!MESSAGE You can not drop constraint-based unique index.
+Try to drop constraint 'global_memories_pkey'.
+!STACK 0
+org.jkiss.dbeaver.DBException: You can not drop constraint-based unique index.
+Try to drop constraint 'global_memories_pkey'.
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreIndexManager.deleteObject(PostgreIndexManager.java:102)
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreIndexManager.deleteObject(PostgreIndexManager.java:46)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorObjectsDeleter.deleteDatabaseNode(NavigatorObjectsDeleter.java:297)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorObjectsDeleter.lambda$delete$1(NavigatorObjectsDeleter.java:203)
+	at org.eclipse.swt.widgets.RunnableLock.run(RunnableLock.java:40)
+	at org.eclipse.swt.widgets.Synchronizer.runAsyncMessages(Synchronizer.java:131)
+	at org.eclipse.swt.widgets.Display.runAsyncMessages(Display.java:4135)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3751)
+	at org.eclipse.jface.operation.ModalContext$ModalContextThread.block(ModalContext.java:164)
+	at org.eclipse.jface.operation.ModalContext.run(ModalContext.java:360)
+	at org.eclipse.ui.internal.WorkbenchWindow.lambda$11(WorkbenchWindow.java:2353)
+	at org.eclipse.swt.custom.BusyIndicator.showWhile(BusyIndicator.java:69)
+	at org.eclipse.ui.internal.WorkbenchWindow.run(WorkbenchWindow.java:2350)
+	at org.jkiss.dbeaver.runtime.RunnableContextDelegate.run(RunnableContextDelegate.java:41)
+	at org.jkiss.dbeaver.ui.UIUtils.runInProgressService(UIUtils.java:2115)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorObjectsDeleter.delete(NavigatorObjectsDeleter.java:194)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.deleteObjects(NavigatorHandlerObjectDelete.java:154)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.tryDeleteObjects(NavigatorHandlerObjectDelete.java:138)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.tryDeleteObjects(NavigatorHandlerObjectDelete.java:99)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.execute(NavigatorHandlerObjectDelete.java:86)
+	at org.eclipse.ui.internal.handlers.HandlerProxy.execute(HandlerProxy.java:279)
+	at org.eclipse.ui.internal.handlers.E4HandlerProxy.execute(E4HandlerProxy.java:98)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.e4.core.internal.di.MethodRequestor.execute(MethodRequestor.java:58)
+	at org.eclipse.e4.core.internal.di.InjectorImpl.invokeUsingClass(InjectorImpl.java:301)
+	at org.eclipse.e4.core.internal.di.InjectorImpl.invoke(InjectorImpl.java:233)
+	at org.eclipse.e4.core.contexts.ContextInjectionFactory.invoke(ContextInjectionFactory.java:174)
+	at org.eclipse.e4.core.commands.internal.HandlerServiceHandler.execute(HandlerServiceHandler.java:165)
+	at org.eclipse.core.commands.Command.executeWithChecks(Command.java:488)
+	at org.eclipse.core.commands.ParameterizedCommand.executeWithChecks(ParameterizedCommand.java:484)
+	at org.eclipse.e4.core.commands.internal.HandlerServiceImpl.executeHandler(HandlerServiceImpl.java:202)
+	at org.eclipse.e4.ui.workbench.renderers.swt.HandledContributionItem.executeItem(HandledContributionItem.java:446)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.handleWidgetSelection(AbstractContributionItem.java:471)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.lambda$2(AbstractContributionItem.java:493)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:87)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4362)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1217)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4160)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3748)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1160)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1051)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:687)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:590)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.jkiss.dbeaver.ui.app.standalone.DBeaverApplication.start(DBeaverApplication.java:343)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.jkiss.dbeaver.launcher.DBeaverLauncher.invokeFramework(DBeaverLauncher.java:1011)
+	at org.jkiss.dbeaver.launcher.DBeaverLauncher.basicRun(DBeaverLauncher.java:652)
+	at org.jkiss.dbeaver.launcher.DBeaverLauncher.run(DBeaverLauncher.java:1796)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:25:24.771
+!MESSAGE ОШИБКА: удалить объект таблица threads нельзя, так как от него зависят другие объекты
+  Detail: ограничение messages_thread_id_fkey в отношении таблица messages зависит от объекта таблица threads
+ограничение summaries_thread_id_fkey в отношении таблица summaries зависит от объекта таблица threads
+ограничение thread_memories_thread_id_fkey в отношении таблица thread_memories зависит от объекта таблица threads
+  Hint: Для удаления зависимых объектов используйте DROP ... CASCADE.
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: удалить объект таблица threads нельзя, так как от него зависят другие объекты
+  Detail: ограничение messages_thread_id_fkey в отношении таблица messages зависит от объекта таблица threads
+ограничение summaries_thread_id_fkey в отношении таблица summaries зависит от объекта таблица threads
+ограничение thread_memories_thread_id_fkey в отношении таблица thread_memories зависит от объекта таблица threads
+  Hint: Для удаления зависимых объектов используйте DROP ... CASCADE.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.executePersistAction(DBExecUtils.java:413)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractObjectManager.executePersistAction(AbstractObjectManager.java:41)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.executeCommands(AbstractCommandContext.java:215)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.saveChanges(AbstractCommandContext.java:138)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.saveChanges(AbstractCommandContext.java:108)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectBase$ObjectSaver.run(NavigatorHandlerObjectBase.java:306)
+	at org.jkiss.dbeaver.runtime.TasksJob.run(TasksJob.java:60)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:26:07.798
+!MESSAGE SQL Error [55006]: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:26:07.798
+!MESSAGE SQL Error [55006]: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:26:07.798
+!MESSAGE ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:29:32.805
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:29:32.805
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:29:32.805
+!MESSAGE ОШИБКА: база данных "aibot" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: база данных "aibot" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:29:42.035
+!MESSAGE SQL Error [55006]: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:29:42.035
+!MESSAGE ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:30:16.865
+!MESSAGE SQL Error [42P01]: ОШИБКА: отношение "thread_memories" не существует
+  Position: 15
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:30:16.865
+!MESSAGE ОШИБКА: отношение "thread_memories" не существует
+  Position: 15
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "thread_memories" не существует
+  Position: 15
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:31:33.846
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:31:33.846
+!MESSAGE ОШИБКА: база данных "aibot" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: база данных "aibot" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:31:39.555
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:31:39.555
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "aibot" уже существует
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:31:39.555
+!MESSAGE ОШИБКА: база данных "aibot" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: база данных "aibot" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:31:53.580
+!MESSAGE SQL Error [55006]: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:31:53.580
+!MESSAGE ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:32:09.605
+!MESSAGE Cannot drop the currently open database.
+Switch to another database and try again
+(Note: enable 'Show all databases' option to see them).
+!STACK 0
+org.jkiss.dbeaver.DBException: Cannot drop the currently open database.
+Switch to another database and try again
+(Note: enable 'Show all databases' option to see them).
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreDatabaseManager.deleteObject(PostgreDatabaseManager.java:66)
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreDatabaseManager.deleteObject(PostgreDatabaseManager.java:50)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorObjectsDeleter.deleteDatabaseNode(NavigatorObjectsDeleter.java:297)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorObjectsDeleter.lambda$delete$1(NavigatorObjectsDeleter.java:203)
+	at org.eclipse.swt.widgets.RunnableLock.run(RunnableLock.java:40)
+	at org.eclipse.swt.widgets.Synchronizer.runAsyncMessages(Synchronizer.java:131)
+	at org.eclipse.swt.widgets.Display.runAsyncMessages(Display.java:4135)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3751)
+	at org.eclipse.jface.operation.ModalContext$ModalContextThread.block(ModalContext.java:164)
+	at org.eclipse.jface.operation.ModalContext.run(ModalContext.java:360)
+	at org.eclipse.ui.internal.WorkbenchWindow.lambda$11(WorkbenchWindow.java:2353)
+	at org.eclipse.swt.custom.BusyIndicator.showWhile(BusyIndicator.java:69)
+	at org.eclipse.ui.internal.WorkbenchWindow.run(WorkbenchWindow.java:2350)
+	at org.jkiss.dbeaver.runtime.RunnableContextDelegate.run(RunnableContextDelegate.java:41)
+	at org.jkiss.dbeaver.ui.UIUtils.runInProgressService(UIUtils.java:2115)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorObjectsDeleter.delete(NavigatorObjectsDeleter.java:194)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.deleteObjects(NavigatorHandlerObjectDelete.java:154)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.tryDeleteObjects(NavigatorHandlerObjectDelete.java:138)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.tryDeleteObjects(NavigatorHandlerObjectDelete.java:99)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectDelete.execute(NavigatorHandlerObjectDelete.java:86)
+	at org.eclipse.ui.internal.handlers.HandlerProxy.execute(HandlerProxy.java:279)
+	at org.eclipse.ui.internal.handlers.E4HandlerProxy.execute(E4HandlerProxy.java:98)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.eclipse.e4.core.internal.di.MethodRequestor.execute(MethodRequestor.java:58)
+	at org.eclipse.e4.core.internal.di.InjectorImpl.invokeUsingClass(InjectorImpl.java:301)
+	at org.eclipse.e4.core.internal.di.InjectorImpl.invoke(InjectorImpl.java:233)
+	at org.eclipse.e4.core.contexts.ContextInjectionFactory.invoke(ContextInjectionFactory.java:174)
+	at org.eclipse.e4.core.commands.internal.HandlerServiceHandler.execute(HandlerServiceHandler.java:165)
+	at org.eclipse.core.commands.Command.executeWithChecks(Command.java:488)
+	at org.eclipse.core.commands.ParameterizedCommand.executeWithChecks(ParameterizedCommand.java:484)
+	at org.eclipse.e4.core.commands.internal.HandlerServiceImpl.executeHandler(HandlerServiceImpl.java:202)
+	at org.eclipse.e4.ui.workbench.renderers.swt.HandledContributionItem.executeItem(HandledContributionItem.java:446)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.handleWidgetSelection(AbstractContributionItem.java:471)
+	at org.eclipse.e4.ui.workbench.renderers.swt.AbstractContributionItem.lambda$2(AbstractContributionItem.java:493)
+	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:87)
+	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4362)
+	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1217)
+	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:4160)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3748)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1160)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1051)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:687)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:339)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:590)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:173)
+	at org.jkiss.dbeaver.ui.app.standalone.DBeaverApplication.start(DBeaverApplication.java:343)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:219)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:149)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:115)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:467)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:298)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.jkiss.dbeaver.launcher.DBeaverLauncher.invokeFramework(DBeaverLauncher.java:1011)
+	at org.jkiss.dbeaver.launcher.DBeaverLauncher.basicRun(DBeaverLauncher.java:652)
+	at org.jkiss.dbeaver.launcher.DBeaverLauncher.run(DBeaverLauncher.java:1796)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:32:21.310
+!MESSAGE SQL Error [55006]: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:32:21.310
+!MESSAGE ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:32:32.800
+!MESSAGE SQL Error [55006]: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+
+Error position:
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:32:32.800
+!MESSAGE SQL Error [55006]: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!SUBENTRY 2 org.jkiss.dbeaver.model 4 0 2026-12-18 17:32:32.800
+!MESSAGE ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: удалить базу данных, открытую в данный момент, нельзя
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:33:16.336
+!MESSAGE SQL Error [42P04]: ОШИБКА: база данных "postgres" уже существует
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:33:16.336
+!MESSAGE ОШИБКА: база данных "postgres" уже существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: база данных "postgres" уже существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:33:46.243
+!MESSAGE Error during job 'Create new database object with PostgreDatabaseManager' execution
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:33:46.243
+!MESSAGE Cannot create a database when multi-database mode is disabled.
+Enable 'Show all databases' option in the connection settings.
+!STACK 0
+org.jkiss.dbeaver.DBException: Cannot create a database when multi-database mode is disabled.
+Enable 'Show all databases' option in the connection settings.
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreDatabaseManager.verifyCanCreateDB(PostgreDatabaseManager.java:214)
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreDatabaseManager.addObjectCreateActions(PostgreDatabaseManager.java:92)
+	at org.jkiss.dbeaver.model.impl.sql.edit.SQLObjectEditor$ObjectCreateCommand.getPersistActions(SQLObjectEditor.java:480)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.executeCommands(AbstractCommandContext.java:184)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.saveChanges(AbstractCommandContext.java:138)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.saveChanges(AbstractCommandContext.java:108)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectCreateBase$CreateJob.run(NavigatorHandlerObjectCreateBase.java:243)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:33:46.245
+!MESSAGE Cannot create a database when multi-database mode is disabled.
+Enable 'Show all databases' option in the connection settings.
+!STACK 0
+org.jkiss.dbeaver.DBException: Cannot create a database when multi-database mode is disabled.
+Enable 'Show all databases' option in the connection settings.
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreDatabaseManager.verifyCanCreateDB(PostgreDatabaseManager.java:214)
+	at org.jkiss.dbeaver.ext.postgresql.edit.PostgreDatabaseManager.addObjectCreateActions(PostgreDatabaseManager.java:92)
+	at org.jkiss.dbeaver.model.impl.sql.edit.SQLObjectEditor$ObjectCreateCommand.getPersistActions(SQLObjectEditor.java:480)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.executeCommands(AbstractCommandContext.java:184)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.saveChanges(AbstractCommandContext.java:138)
+	at org.jkiss.dbeaver.model.impl.edit.AbstractCommandContext.saveChanges(AbstractCommandContext.java:108)
+	at org.jkiss.dbeaver.ui.navigator.actions.NavigatorHandlerObjectCreateBase$CreateJob.run(NavigatorHandlerObjectCreateBase.java:243)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:35:14.356
+!MESSAGE The server requested SCRAM-based authentication, but no password was provided.
+!STACK 0
+org.postgresql.util.PSQLException: The server requested SCRAM-based authentication, but no password was provided.
+	at org.postgresql.Driver$ConnectTask.getResult(Driver.java:399)
+	at org.postgresql.Driver.connect(Driver.java:311)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCConnectionOpener.run(JDBCConnectionOpener.java:112)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCConnectionOpener.run(JDBCConnectionOpener.java:86)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCDataSource.openConnection(JDBCDataSource.java:277)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.openConnection(PostgreDataSource.java:646)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.openConnection(PostgreDataSource.java:577)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCExecutionContext.connect(JDBCExecutionContext.java:114)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.lambda$initializeMainContext$0(JDBCRemoteInstance.java:106)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryOpenContext(DBExecUtils.java:1176)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCRemoteInstance.initializeMainContext(JDBCRemoteInstance.java:105)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.checkInstanceConnection(PostgreDatabase.java:239)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDatabase.<init>(PostgreDatabase.java:124)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.createDatabaseImpl(PostgreDataSource.java:268)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.initializeRemoteInstance(PostgreDataSource.java:162)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCDataSource.<init>(JDBCDataSource.java:114)
+	at org.jkiss.dbeaver.model.impl.jdbc.JDBCDataSource.<init>(JDBCDataSource.java:102)
+	at org.jkiss.dbeaver.ext.postgresql.model.PostgreDataSource.<init>(PostgreDataSource.java:97)
+	at org.jkiss.dbeaver.ext.postgresql.PostgreDataSourceProvider.openDataSource(PostgreDataSourceProvider.java:140)
+	at org.jkiss.dbeaver.ext.postgresql.PostgreDataSourceProvider.openDataSource(PostgreDataSourceProvider.java:47)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.openDataSource(DataSourceDescriptor.java:1445)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.connect0(DataSourceDescriptor.java:1239)
+	at org.jkiss.dbeaver.registry.DataSourceDescriptor.connect(DataSourceDescriptor.java:1094)
+	at org.jkiss.dbeaver.runtime.jobs.ConnectJob.run(ConnectJob.java:76)
+	at org.jkiss.dbeaver.runtime.jobs.ConnectJob.runSync(ConnectJob.java:135)
+	at org.jkiss.dbeaver.ui.actions.datasource.DataSourceHandler.connectToDataSource(DataSourceHandler.java:126)
+	at org.jkiss.dbeaver.ui.actions.datasource.UIServiceConnectionsImpl.initConnection(UIServiceConnectionsImpl.java:145)
+	at org.jkiss.dbeaver.model.DBUtils.initDataSource(DBUtils.java:2862)
+	at org.jkiss.dbeaver.model.navigator.DBNDataSource.initializeNode(DBNDataSource.java:176)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.getChildren(DBNDatabaseNode.java:227)
+	at org.jkiss.dbeaver.model.navigator.DBNDatabaseNode.getChildren(DBNDatabaseNode.java:56)
+	at org.jkiss.dbeaver.model.navigator.DBNUtils.getNodeChildrenFiltered(DBNUtils.java:106)
+	at org.jkiss.dbeaver.ui.navigator.database.load.TreeLoadService.evaluate(TreeLoadService.java:50)
+	at org.jkiss.dbeaver.ui.navigator.database.load.TreeLoadService.evaluate(TreeLoadService.java:31)
+	at org.jkiss.dbeaver.ui.LoadingJob.run(LoadingJob.java:99)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 4 0 2026-12-18 17:36:10.004
+!MESSAGE SQL Error [42P01]: ОШИБКА: отношение "global_memories" не существует
+!SUBENTRY 1 org.jkiss.dbeaver.model 4 0 2026-12-18 17:36:10.004
+!MESSAGE ОШИБКА: отношение "global_memories" не существует
+!STACK 0
+org.postgresql.util.PSQLException: ОШИБКА: отношение "global_memories" не существует
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:371)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:356)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:332)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:327)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.execute(JDBCStatementImpl.java:353)
+	at org.jkiss.dbeaver.model.impl.jdbc.exec.JDBCStatementImpl.executeStatement(JDBCStatementImpl.java:154)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeStatement(SQLQueryJob.java:716)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.lambda$executeSingleElement$1(SQLQueryJob.java:600)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleElement(SQLQueryJob.java:619)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.executeSingleQuery(SQLQueryJob.java:480)
+	at org.jkiss.dbeaver.ui.editors.sql.execute.SQLQueryJob.extractData(SQLQueryJob.java:1124)
+	at org.jkiss.dbeaver.ui.editors.sql.QueryResultsContainer.readData(QueryResultsContainer.java:287)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.lambda$run$0(ResultSetJobDataRead.java:129)
+	at org.jkiss.dbeaver.model.exec.DBExecUtils.tryExecuteRecover(DBExecUtils.java:232)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetJobDataRead.run(ResultSetJobDataRead.java:127)
+	at org.jkiss.dbeaver.ui.controls.resultset.ResultSetViewer$ResultSetDataPumpJob.run(ResultSetViewer.java:5639)
+	at org.jkiss.dbeaver.model.runtime.AbstractJob.run(AbstractJob.java:110)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+
+!ENTRY org.jkiss.dbeaver.model 2 0 2026-12-18 17:42:33.310
+!MESSAGE Some sessions are still open: [SESSION PostgreSQL@localhost [Main <postgres>], SESSION PostgreSQL@localhost [Metadata <postgres>], SESSION PostgreSQL@localhost [Main <postgres>], SESSION PostgreSQL@localhost [Metadata <postgres>]]
+!SESSION 2026-12-18 17:47:27.690 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=25.0.5.1
+java.vendor=Microsoft
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en
+Framework arguments:  -eclipse.keyring C:\Users\Anton\AppData\Roaming\DBeaverData\secure\secure_storage -nosplash
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -data C:\Users\Anton\aibot\sql things\workspace6 -eclipse.keyring C:\Users\Anton\AppData\Roaming\DBeaverData\secure\secure_storage -nosplash
+
+!ENTRY org.eclipse.ui 2 0 2026-12-18 17:47:29.107
+!MESSAGE Warnings while parsing the images from the 'org.eclipse.ui.commandImages' extension point.
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-18 17:47:29.108
+!MESSAGE Cannot bind to an undefined command: plug-in='org.jkiss.dbeaver.ui.app.standalone', id='org.eclipse.equinox.p2.ui.sdk.update'
+!SUBENTRY 1 org.eclipse.ui 2 0 2026-12-18 17:47:29.108
+!MESSAGE Cannot bind to an undefined command: plug-in='org.jkiss.dbeaver.ui.app.standalone', id='org.eclipse.equinox.p2.ui.sdk.install'
+
+!ENTRY org.eclipse.ui 2 2 2026-12-18 17:47:30.606
+!MESSAGE Invalid preference category path: org.eclipse.debug.ui.ConsolePreferencePage (bundle: org.eclipse.ui.console, page: org.eclipse.ui.internal.console.ansi.preferences.AnsiConsolePreferencePage)

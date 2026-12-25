@@ -1,0 +1,68 @@
+2026-12-18 17:47:28.457 - DBeaver 26.3.0.202611301522 is starting
+2026-12-18 17:47:28.457 - OS: Windows 11 10.0 (amd64)
+2026-12-18 17:47:28.457 - Java version: 25.0.5.1 by Microsoft (64bit)
+2026-12-18 17:47:28.457 - Install path: 'C:\Program Files\WindowsApps\DBeaverCorp.DBeaverCE_26.3.0.0_x64__1b7tdvn0p0f9y'
+2026-12-18 17:47:28.457 - Instance path: 'file:/C:/Users/Anton/aibot/sql things/workspace6/'
+2026-12-18 17:47:28.458 - Memory available 64Mb/1024Mb
+2026-12-18 17:47:28.458 - Initialize desktop platform...
+2026-12-18 17:47:28.518 - BounceCastle bundle found. Use JCE provider BC
+2026-12-18 17:47:28.541 - Start [org.eclipse.core.filesystem]
+2026-12-18 17:47:28.635 - Start [org.eclipse.core.resources]
+2026-12-18 17:47:28.641 - Start [org.eclipse.team.core]
+2026-12-18 17:47:28.645 - Start [org.jkiss.dbeaver.ui.navigator]
+2026-12-18 17:47:28.668 - Initialize base platform...
+2026-12-18 17:47:28.675 - Start [org.jkiss.dbeaver.ui.statistics]
+2026-12-18 17:47:28.677 - Platform initialized (219ms)
+2026-12-18 17:47:28.687 - 	Create display
+2026-12-18 17:47:28.740 - 	Patch workbench configuration
+2026-12-18 17:47:28.800 - 	Starting instance server at http://localhost:51815
+2026-12-18 17:47:28.810 - Run workbench
+2026-12-18 17:47:28.811 - Start [org.eclipse.ui.ide]
+2026-12-18 17:47:28.816 - Start [org.eclipse.e4.ui.workbench.swt]
+2026-12-18 17:47:28.817 - Start [org.eclipse.e4.core.services]
+2026-12-18 17:47:28.822 - Start [org.eclipse.e4.ui.services]
+2026-12-18 17:47:28.824 - Start [org.eclipse.e4.ui.progress]
+2026-12-18 17:47:28.825 - Start [org.eclipse.e4.ui.bindings]
+2026-12-18 17:47:28.825 - Start [org.eclipse.e4.core.commands]
+2026-12-18 17:47:28.936 - Start [org.eclipse.e4.ui.workbench.addons.swt]
+2026-12-18 17:47:28.957 - Start [org.eclipse.e4.ui.workbench.renderers.swt]
+2026-12-18 17:47:29.057 - Start [org.eclipse.e4.core.di.extensions]
+2026-12-18 17:47:29.160 - Start [org.eclipse.e4.ui.css.swt]
+2026-12-18 17:47:29.211 - Start [org.eclipse.jface.text]
+2026-12-18 17:47:29.212 - Start [org.eclipse.text]
+2026-12-18 17:47:29.224 - Start [org.eclipse.core.net]
+2026-12-18 17:47:29.226 - Start [org.eclipse.equinox.security]
+2026-12-18 17:47:29.240 - Start [org.eclipse.ui.net]
+2026-12-18 17:47:29.248 - Start [org.eclipse.e4.ui.css.swt.theme]
+2026-12-18 17:47:29.320 - Start [org.eclipse.ui.editors]
+2026-12-18 17:47:29.322 - Start [org.eclipse.ui.workbench.texteditor]
+2026-12-18 17:47:29.436 - Start [org.jkiss.dbeaver.ui.editors.data]
+2026-12-18 17:47:29.437 - Start [org.jkiss.dbeaver.model.sql]
+2026-12-18 17:47:29.445 - Start [org.jkiss.dbeaver.ui.editors.sql]
+2026-12-18 17:47:29.515 - Configure workbench window
+2026-12-18 17:47:29.518 - Start [org.jkiss.dbeaver.ui.app.msstore]
+2026-12-18 17:47:29.585 - Total database drivers: 144 (144)
+2026-12-18 17:47:29.587 - Start [org.eclipse.help]
+2026-12-18 17:47:29.620 - Create actions
+2026-12-18 17:47:29.861 - Initialize workbench window
+2026-12-18 17:47:29.870 - Finish initialization
+2026-12-18 17:47:30.061 - Start [org.jkiss.dbeaver.ui.editors.sql.terminal]
+2026-12-18 17:47:30.206 - Start [org.eclipse.compare.core]
+2026-12-18 17:47:30.208 - Start [org.eclipse.compare]
+2026-12-18 17:47:30.381 - Start [org.jkiss.dbeaver.ui.editors.connection]
+2026-12-18 17:47:30.615 - Start [org.jkiss.dbeaver.model.ai]
+2026-12-18 17:47:30.615 - Start [org.jkiss.dbeaver.ui.ai]
+2026-12-18 17:47:30.720 - Start [org.jkiss.dbeaver.ui.config.sample]
+2026-12-18 17:47:30.990 - Start [org.eclipse.ui.console]
+2026-12-18 17:47:31.028 - Start [org.eclipse.debug.core]
+2026-12-18 17:47:39.244 - Start [org.jkiss.dbeaver.model.nio]
+2026-12-18 17:47:40.906 - Connect with 'PostgreSQL@localhost' (postgres-jdbc-1a289260fb7-3bc9c55691511055)
+2026-12-18 17:47:40.908 - Start [org.jkiss.dbeaver.model.jdbc]
+2026-12-18 17:47:40.908 - Start [org.jkiss.dbeaver.ext.postgresql]
+2026-12-18 17:47:40.928 - Execution context opened (PostgreSQL@localhost; Main <aibot>; 0)
+2026-12-18 17:47:40.932 - Initiate connection to PostgreSQL database [aibot@localhost] for Main <aibot>
+2026-12-18 17:47:41.057 - Start [org.jkiss.dbeaver.data.gis]
+2026-12-18 17:47:41.062 - Execution context opened (PostgreSQL@localhost; Metadata <aibot>; 1)
+2026-12-18 17:47:41.062 - Initiate connection to PostgreSQL database [aibot@localhost] for Metadata <aibot>
+2026-12-18 17:47:41.126 - Connected to a datasource: id='postgres-jdbc-1a289260fb7-3bc9c55691511055', databaseProductName='PostgreSQL', databaseProductVersion='19.0
+PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit', driverName='PostgreSQL JDBC Driver', driverVersion='42.7.14'.

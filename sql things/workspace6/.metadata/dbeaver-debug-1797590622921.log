@@ -1,0 +1,58 @@
+2026-12-18 15:25:13.764 - DBeaver 26.3.0.202611301522 is starting
+2026-12-18 15:25:13.764 - OS: Windows 11 10.0 (amd64)
+2026-12-18 15:25:13.764 - Java version: 25.0.5.1 by Microsoft (64bit)
+2026-12-18 15:25:13.764 - Install path: 'C:\Program Files\WindowsApps\DBeaverCorp.DBeaverCE_26.3.0.0_x64__1b7tdvn0p0f9y'
+2026-12-18 15:25:13.764 - Instance path: 'file:/C:/Users/Anton/AppData/Roaming/DBeaverData/workspace6/'
+2026-12-18 15:25:13.765 - Memory available 124Mb/1024Mb
+2026-12-18 15:25:13.765 - Initialize desktop platform...
+2026-12-18 15:25:13.825 - BounceCastle bundle found. Use JCE provider BC
+2026-12-18 15:25:13.856 - Start [org.eclipse.core.filesystem]
+2026-12-18 15:25:13.882 - Start [org.eclipse.core.resources]
+2026-12-18 15:25:13.888 - Start [org.jkiss.dbeaver.ui.navigator]
+2026-12-18 15:25:13.888 - Start [org.eclipse.team.core]
+2026-12-18 15:25:13.905 - Start [org.eclipse.jface.text]
+2026-12-18 15:25:13.906 - Start [org.eclipse.text]
+2026-12-18 15:25:14.003 - Initialize base platform...
+2026-12-18 15:25:14.012 - Start [org.jkiss.dbeaver.ui.statistics]
+2026-12-18 15:25:14.013 - Platform initialized (248ms)
+2026-12-18 15:25:14.016 - 	Create display
+2026-12-18 15:25:14.093 - 	Patch workbench configuration
+2026-12-18 15:25:14.119 - 	Starting instance server at http://localhost:52748
+2026-12-18 15:25:14.122 - Run workbench
+2026-12-18 15:25:14.127 - Start [org.eclipse.e4.ui.workbench.swt]
+2026-12-18 15:25:14.128 - Start [org.eclipse.e4.core.services]
+2026-12-18 15:25:14.133 - Start [org.eclipse.e4.ui.services]
+2026-12-18 15:25:14.134 - Start [org.eclipse.e4.ui.progress]
+2026-12-18 15:25:14.134 - Start [org.eclipse.e4.ui.bindings]
+2026-12-18 15:25:14.135 - Start [org.eclipse.e4.core.commands]
+2026-12-18 15:25:14.226 - Start [org.eclipse.e4.ui.workbench.addons.swt]
+2026-12-18 15:25:14.246 - Start [org.eclipse.e4.ui.workbench.renderers.swt]
+2026-12-18 15:25:14.315 - Start [org.eclipse.e4.core.di.extensions]
+2026-12-18 15:25:14.398 - Start [org.jkiss.dbeaver.model.ai]
+2026-12-18 15:25:14.495 - Start [org.eclipse.e4.ui.css.swt]
+2026-12-18 15:25:14.566 - Start [org.eclipse.core.net]
+2026-12-18 15:25:14.568 - Start [org.eclipse.equinox.security]
+2026-12-18 15:25:14.584 - Start [org.eclipse.ui.net]
+2026-12-18 15:25:14.590 - Start [org.eclipse.e4.ui.css.swt.theme]
+2026-12-18 15:25:14.645 - Start [org.eclipse.ui.themes]
+2026-12-18 15:25:14.659 - Start [org.eclipse.ui.editors]
+2026-12-18 15:25:14.662 - Start [org.eclipse.ui.workbench.texteditor]
+2026-12-18 15:25:14.803 - Configure workbench window
+2026-12-18 15:25:14.810 - Start [org.jkiss.dbeaver.ui.app.config]
+2026-12-18 15:25:14.819 - Start [org.jkiss.dbeaver.ui.forms]
+2026-12-18 15:25:14.979 - Start [org.jkiss.dbeaver.ui.config.sample]
+2026-12-18 15:25:30.469 - Start [org.jkiss.dbeaver.ui.app.msstore]
+2026-12-18 15:25:30.482 - Start [org.jkiss.dbeaver.model.sql]
+2026-12-18 15:25:30.523 - Total database drivers: 144 (144)
+2026-12-18 15:25:30.528 - Start [org.eclipse.help]
+2026-12-18 15:25:30.555 - Create actions
+2026-12-18 15:25:31.061 - Start [org.jkiss.dbeaver.ui.editors.data]
+2026-12-18 15:25:31.068 - Start [org.jkiss.dbeaver.ui.editors.sql]
+2026-12-18 15:25:31.338 - Start [org.jkiss.dbeaver.ui.ai]
+2026-12-18 15:25:31.427 - Start [org.jkiss.dbeaver.ui.editors.connection]
+2026-12-18 15:25:31.484 - Initialize workbench window
+2026-12-18 15:25:31.492 - Finish initialization
+2026-12-18 15:25:31.767 - Start [org.jkiss.dbeaver.model.jdbc]
+2026-12-18 15:25:31.767 - Start [org.jkiss.dbeaver.ext.generic]
+2026-12-18 15:25:31.767 - Start [org.jkiss.dbeaver.ext.sqlite]
+2026-12-18 15:25:31.951 - Start [org.jkiss.dbeaver.model.nio]

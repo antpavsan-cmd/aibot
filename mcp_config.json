@@ -3,18 +3,25 @@
         "filesystem": {
             "command": "cmd",
             "args": [
-	            "/c",
-	            "npx",
-	            "-y",
-	            "@modelcontextprotocol/server-filesystem",
-	            "C:\\Users\\Anton\\aibot"
+                "/c",
+                "npx",
+                "-y",
+                "@modelcontextprotocol/server-filesystem",
+                "C:\\Users\\Anton\\aibot"
             ]
-
         },
         "web-search": {
-	        "command": "node",
+            "command": "node",
+            "args": [
+                "C:\\Users\\Anton\\aibot\\simple-web-search-mcp\\dist\\index.js"
+            ]
+        },
+        "blender": {
+	        "command": "cmd",
 	        "args": [
-		        "C:\\Users\\Anton\\aibot\\simple-web-search-mcp\\dist\\index.js"
+		        "/c",
+		        "uvx",
+		        "frugal-blender-mcp"
 	        ]
         }
     }
