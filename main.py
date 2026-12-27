@@ -1,7 +1,9 @@
 import asyncio
 import base64
 from openai import AsyncOpenAI
+import telebot
 from telebot.async_telebot import AsyncTeleBot as t
+from telebot import util
 from test_cuda import CUDA_DLL_PATH
 import tts
 from mcp_client import MCPManager
@@ -14,6 +16,7 @@ import json, os
 import aiofiles
 from dotenv import load_dotenv
 from formatter import format_text
+from sql_things.saving import save_thread, delete_thread
 
 load_dotenv(".env")
 TOKEN = os.getenv("TELEGRAM_TOKEN")
@@ -321,6 +324,24 @@ async def clear_mem(message):
         os.remove(memory)
     await bot.send_message(message.chat.id, 'Память успешно стерта!', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
+@bot.message_handler(commands=["delete_thread"])
+async def delete_threads(message):
+    await bot.delete_forum_topic(message.chat.id, message.message_thread_id)
+    await delete_thread(message.message_thread_id)
+
+
+@bot.message_handler(content_types=["forum_topic_created"])
+async def new_thread(message):
+    thread_id = message.message_thread_id
+    thread_name = message.forum_topic_created.name
+    await save_thread(thread_name, thread_id)
+@bot.message_handler(content_types=["forum_topic_edited"])
+async def edit_thread(message):
+    thread_id = message.message_thread_id
+    thread_name = message.forum_topic_edited.name
+    await save_thread(thread_name, thread_id)
+
+
 @bot.message_handler(func=lambda message: True)
 async def send_message(message):
     chat, summary = await load_or_create_chat()
@@ -485,13 +506,13 @@ async def voice_answer(message):
     chat, summary = await conchecker(10, summary, chat)
     await save_history(chat, summary)
 
+
 async def main():
     try:
         await mcp_manager.connect()
-        await bot.polling(non_stop=True)
+        await bot.polling(non_stop=True, allowed_updates=util.update_types)
     finally:
         await mcp_manager.close()
-
 
 if __name__ == '__main__':
     asyncio.run(main())
