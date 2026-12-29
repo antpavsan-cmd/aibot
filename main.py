@@ -1,7 +1,9 @@
 import asyncio
 import base64
 from openai import AsyncOpenAI
+import telebot
 from telebot.async_telebot import AsyncTeleBot as t
+from telebot import util
 from test_cuda import CUDA_DLL_PATH
 import tts
 from mcp_client import MCPManager
@@ -14,6 +16,7 @@ import json, os
 import aiofiles
 from dotenv import load_dotenv
 from formatter import format_text
+from sql_things.saving import save_thread, delete_thread, save_message
 from tool_calls import (
     StreamingToolCallFilter,
     coerce_tool_arguments,
@@ -174,7 +177,7 @@ async def conchecker(limit, summary, chat):
         chat = [{"role": "system", "content": system_prompt}]
     return chat, summary
 
-async def streamfrom(messages_list, allow_tools=True, status_callback=None, summary=None):
+async def streamfrom(messages_list, allow_tools=True, status_callback=None, summary=None, meta_data=None):
     messages = [msg for msg in messages_list if msg.get("role") != "system"]
     messages.insert(0, {"role": "system", "content": system_prompt})
     if summary and summary.strip():
@@ -220,9 +223,6 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
             text_filter = StreamingToolCallFilter(known_tools)
 
             async for chunk in stream:
-                print("\n--- RAW LLM CHUNK ---")
-                print(chunk.model_dump_json(indent=2))
-                print("---------------------", flush=True)
                 delta = chunk.choices[0].delta
 
                 if getattr(delta, "content", None):
@@ -325,6 +325,12 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
 
                     if not result_text:
                         result_text = "Инструмент выполнен, но не вернул текстового результата."
+                    if meta_data is not None:
+                        meta_data.setdefault("tool_calls", []).append({
+                            "tool_name": function_name,
+		                    "tool_args": function_args,
+		                    "tool_result": result_text
+	                })
 
                 except Exception as exc:
                     result_text = f"Ошибка выполнения инструмента: {exc}"
@@ -347,6 +353,14 @@ async def clean_for_tts(text):
     text = re.sub(r'\s+', ' ', text)
     return text.strip()
 
+def get_meta(message):
+    return {
+        "username": message.from_user.username if message.from_user else None,
+        "message_id": message.message_id,
+        "message.content_type": message.content_type,
+        "message.caption": message.caption if message.caption else None
+    }
+
 @bot.message_handler(commands=['start'])
 async def start_message(message):
     await bot.send_message(message.chat.id, 'ехала', parse_mode="HTML", message_thread_id=message.message_thread_id)
@@ -367,6 +381,24 @@ async def clear_mem(message):
         os.remove(memory)
     await bot.send_message(message.chat.id, 'Память успешно стерта!', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
+@bot.message_handler(commands=["delete_thread"])
+async def delete_threads(message):
+    await bot.delete_forum_topic(message.chat.id, message.message_thread_id)
+    await delete_thread(message.message_thread_id)
+
+
+@bot.message_handler(content_types=["forum_topic_created"])
+async def new_thread(message):
+    thread_id = message.message_thread_id
+    thread_name = message.forum_topic_created.name
+    await save_thread(thread_name, thread_id)
+@bot.message_handler(content_types=["forum_topic_edited"])
+async def edit_thread(message):
+    thread_id = message.message_thread_id
+    thread_name = message.forum_topic_edited.name
+    await save_thread(thread_name, thread_id)
+
+
 @bot.message_handler(func=lambda message: True)
 async def send_message(message):
     chat, summary = await load_or_create_chat()
@@ -375,6 +407,8 @@ async def send_message(message):
     message_thread_id = message.message_thread_id
     
     chat.append({"role": "user", "content": message.text})
+    metau = get_meta(message)
+    await save_message(thread_id=message_thread_id, content=message.text,role="user", meta=metau)
     async def status_callback(status_text):
         await update_status(chat_id, draft_id, status_text, message_thread_id=message_thread_id)
 
@@ -382,8 +416,8 @@ async def send_message(message):
     
     full_text = ""
     last = 0.0
-    
-    async for chunk in streamfrom(chat, status_callback=status_callback, summary=summary):
+    metaas = {}
+    async for chunk in streamfrom(chat, status_callback=status_callback, summary=summary, meta_data=metaas):
         full_text += chunk
         now = time.time()
         if now - last > 0.35:
@@ -411,6 +445,7 @@ async def send_message(message):
 
     await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
+    await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
     chat, summary = await conchecker(10, summary, chat)
     await save_history(chat, summary)
 
@@ -438,6 +473,8 @@ async def photo_answer(message):
             }
         }
     ]}]
+    metau = get_meta(message)
+    await save_message(thread_id=message_thread_id, content=caption,role="user", meta=metau)
 
     async def status_callback(status_text):
         await update_status(chat_id, draft_id, status_text,message_thread_id=message_thread_id)
@@ -447,11 +484,12 @@ async def photo_answer(message):
 
         full_text = ""
         last = 0.0
-            
+        metaas = {}    
         async for chunk in streamfrom(
             request_chat,
             status_callback=status_callback,
-            summary=summary
+            summary=summary,
+            meta_data=metaas
         ):
             full_text += chunk
             now = time.time()
@@ -479,6 +517,7 @@ async def photo_answer(message):
             "role": "assistant",
             "content": full_text
         })
+        await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
         chat, summary = await conchecker(10, summary, chat)
 
         await save_history(chat, summary)
@@ -508,11 +547,13 @@ async def voice_answer(message):
     text = await asyncio.to_thread(stt.transcribe_audio, "voice.ogg")
 
     chat.append({"role": "user", "content": text})
+    metau = get_meta(message)
+    await save_message(thread_id=message_thread_id, content=text,role="user", meta=metau)
 
     full_text = ""
     last = 0.0
-
-    async for chunk in streamfrom(chat, status_callback=status_callback, summary=summary):
+    metaas = {}
+    async for chunk in streamfrom(chat, status_callback=status_callback, summary=summary, meta_data=metaas):
         full_text += chunk
         now = time.time()
         if now - last > 0.35:
@@ -531,16 +572,17 @@ async def voice_answer(message):
     htext = format_text(full_text)
     await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
+    await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
     chat, summary = await conchecker(10, summary, chat)
     await save_history(chat, summary)
+
 
 async def main():
     try:
         await mcp_manager.connect()
-        await bot.polling(non_stop=True)
+        await bot.polling(non_stop=True, allowed_updates=util.update_types)
     finally:
         await mcp_manager.close()
-
 
 if __name__ == '__main__':
     asyncio.run(main())
