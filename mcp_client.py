@@ -31,10 +31,14 @@ class MCPManager:
 				if not npx_path:
 					raise RuntimeError("npx.cmd не найден. Проверьте окружение Node.js")
 
+				# Перекрываем переменные окружения из конфига поверх текущих,
+				# чтобы параметры сервера (например DDG_REGION) реально применялись.
+				server_env = os.environ.copy()
+				server_env.update(server_config.get("env") or {})
 				server_params = StdioServerParameters(
 					command=server_config["command"],
 					args=server_config["args"],
-					env=os.environ.copy()
+					env=server_env
 				)
 
 				read, write = await self.exit_stack.enter_async_context(

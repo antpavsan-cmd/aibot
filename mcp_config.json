@@ -11,10 +11,15 @@
             ]
         },
         "web-search": {
-            "command": "node",
+            "command": "cmd",
             "args": [
-                "C:\\Users\\Anton\\aibot\\simple-web-search-mcp\\dist\\index.js"
-            ]
+                "/c",
+                "uvx",
+                "duckduckgo-mcp-server"
+            ],
+            "env": {
+                "DDG_REGION": "ru-ru"
+            }
         },
         "blender": {
 	        "command": "cmd",
