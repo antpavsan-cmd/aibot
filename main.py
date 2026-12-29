@@ -16,7 +16,7 @@ import json, os
 import aiofiles
 from dotenv import load_dotenv
 from formatter import format_text
-from sql_things.saving import save_thread, delete_thread, save_message
+from sql_things.saving import save_thread, delete_thread, save_message, save_summary
 from tool_calls import (
     StreamingToolCallFilter,
     coerce_tool_arguments,
@@ -170,10 +170,11 @@ async def summarize3000(summary, chatobj):
         aisum += chunk
     return aisum
 
-async def conchecker(limit, summary, chat):
+async def conchecker(limit, summary, chat, thread_id):
     message_count = len(chat) - 1 
     if message_count > limit:
         summary = await summarize3000(summary, chat)
+        await save_summary(thread_id=thread_id, content=summary)
         chat = [{"role": "system", "content": system_prompt}]
     return chat, summary
 
@@ -343,9 +344,7 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
                 })
 
     except Exception as exc:
-        print(f"Ошибка стриминга: {exc}")
-        if hasattr(exc, "response"):
-            print(f"Ответ сервера:{exc.response.text}")
+        traceback.print_exc()
 
 async def clean_for_tts(text):
     text = strip_tool_call_markup(text)
@@ -446,7 +445,7 @@ async def send_message(message):
     await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
     await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
-    chat, summary = await conchecker(10, summary, chat)
+    chat, summary = await conchecker(10, summary, chat, message_thread_id)
     await save_history(chat, summary)
 
 @bot.message_handler(content_types=['photo'])
@@ -518,7 +517,7 @@ async def photo_answer(message):
             "content": full_text
         })
         await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
-        chat, summary = await conchecker(10, summary, chat)
+        chat, summary = await conchecker(10, summary, chat, message_thread_id)
 
         await save_history(chat, summary)
     except Exception:
@@ -573,7 +572,7 @@ async def voice_answer(message):
     await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
     await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
-    chat, summary = await conchecker(10, summary, chat)
+    chat, summary = await conchecker(10, summary, chat, message_thread_id)
     await save_history(chat, summary)
 
 

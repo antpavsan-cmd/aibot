@@ -1,6 +1,6 @@
-from sqlalchemy import insert
+from sqlalchemy import insert, select
 from sql_things.db import async_session
-from sql_things.model import Message, Thread
+from sql_things.model import Message, Thread, Summary
 from datetime import datetime, timezone
 
 async def save_thread(name, id):
@@ -17,6 +17,7 @@ async def save_thread(name, id):
 			session.add(thread)
 
 		await session.commit()
+		await session.refresh(thread)
 		print("COMMIT OK")
 
 		await session.refresh(thread)
@@ -37,3 +38,15 @@ async def save_message(thread_id, content, role, meta=None):
 		message = Message(thread_id=thread_id, content=content, role=role, created_at=datetime.now(timezone.utc), meta=meta)
 		session.add(message)
 		await session.commit()
+
+async def save_summary(thread_id, content):
+	async with async_session() as session:
+		summary = await session.execute(select(Summary).where(Summary.thread_id==thread_id))
+		summary = summary.scalar_one_or_none()
+		if summary:
+			summary.content = content
+		else:
+			summary = Summary(thread_id=thread_id, content=content)
+			session.add(summary)
+		await session.commit()
+		await session.refresh(summary)
