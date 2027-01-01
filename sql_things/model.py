@@ -21,6 +21,29 @@ class Base(AsyncAttrs, DeclarativeBase):
     pass
 
 
+class Summary(Base):
+    __tablename__ = "summaries"
+
+    sum_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    thread_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("threads.thread_id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+
+    last_message_id: Mapped[int | None] = mapped_column(
+	BigInteger,
+	ForeignKey("messages.id", ondelete="SET NULL"),
+	nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    last_updated: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+    thread: Mapped["Thread"] = relationship(back_populates="summary")
+
 class Thread(Base):
     __tablename__ = "threads"
 
@@ -64,24 +87,6 @@ class Message(Base):
     )
 
     thread: Mapped["Thread"] = relationship(back_populates="messages")
-
-
-class Summary(Base):
-    __tablename__ = "summaries"
-
-    sum_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    thread_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("threads.thread_id", ondelete="CASCADE"), unique=True, nullable=False
-    )
-    content: Mapped[str] = mapped_column(Text, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
-    last_updated: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
-    )
-
-    thread: Mapped["Thread"] = relationship(back_populates="summary")
 
 
 class GlobalMemory(Base):

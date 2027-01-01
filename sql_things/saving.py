@@ -17,7 +17,6 @@ async def save_thread(name, id):
 			session.add(thread)
 
 		await session.commit()
-		await session.refresh(thread)
 		print("COMMIT OK")
 
 		await session.refresh(thread)
@@ -38,15 +37,27 @@ async def save_message(thread_id, content, role, meta=None):
 		message = Message(thread_id=thread_id, content=content, role=role, created_at=datetime.now(timezone.utc), meta=meta)
 		session.add(message)
 		await session.commit()
+		return message.id
 
-async def save_summary(thread_id, content):
+async def load_chat(thread_id):
+	async with async_session() as session:
+		summary = await session.execute(select(Summary).where(Summary.thread_id==thread_id))
+		summary = summary.scalar_one_or_none()
+		query = select(Message).where (Message.thread_id==thread_id)
+		if summary and summary.last_message_id is not None:
+			query = query.where(Message.id > summary.last_message_id)
+		messages = await session.execute(query.order_by(Message.created_at.asc()))
+		messages = messages.scalars().all()
+		return summary, messages
+
+async def save_summary(thread_id, content, last_message_id):
 	async with async_session() as session:
 		summary = await session.execute(select(Summary).where(Summary.thread_id==thread_id))
 		summary = summary.scalar_one_or_none()
 		if summary:
 			summary.content = content
+			summary.last_message_id = last_message_id
 		else:
-			summary = Summary(thread_id=thread_id, content=content)
+			summary = Summary(thread_id=thread_id, content=content, last_message_id=last_message_id)
 			session.add(summary)
 		await session.commit()
-		await session.refresh(summary)

@@ -16,24 +16,25 @@ import json, os
 import aiofiles
 from dotenv import load_dotenv
 from formatter import format_text
-from sql_things.saving import save_thread, delete_thread, save_message, save_summary
+from sql_things.saving import save_thread, delete_thread, save_message, save_summary, load_chat
 from tool_calls import (
     StreamingToolCallFilter,
     coerce_tool_arguments,
     strip_tool_call_markup,
 )
+from transformers import AutoTokenizer
 
 load_dotenv(".env")
 TOKEN = os.getenv("TELEGRAM_TOKEN")
 bot = t(TOKEN)
 today = datetime.now().strftime("%d.%m.%Y")
 mcp_manager = MCPManager()
-ai_client = AsyncOpenAI(base_url="http://localhost:8080/v1", api_key="lm-studio")
-MODEL_NAME1 = "qwen4-35b-a3b-balanced"
-MODEL_NAME2 = "qwen/qwen3.5-9b"
-model_name = MODEL_NAME2
+ai_client = AsyncOpenAI(base_url="http://localhost:8080/v1", api_key="strata")
+MODEL_NAME = "qwen4-35b-a3b-balanced"
 
-memory = "memory.json"
+CONTEXT_LIMIT = 115000
+tokenizer = AutoTokenizer.from_pretrained("./tokenizers/qwen4", trust_remote_code=True, local_files_only=True)
+
 async def update_status(chat_id, draft_id, text,message_thread_id):
     try:
         await bot.send_message_draft(chat_id, draft_id, text,message_thread_id=message_thread_id)
@@ -113,39 +114,14 @@ async def read_voice_file():
     async with aiofiles.open('output.ogg', 'rb') as voice:
         return await voice.read()
 
-async def load_or_create_chat():
-    if os.path.exists(memory):
-        async with aiofiles.open(memory, "r", encoding="utf-8") as f:
-            content = await f.read()
-            data = json.loads(content)
-        
-        summary = data.get("summary", "переписки еще не было.")
-        saved_messages = data.get("history_data", [])
-        
-        
-
-        chat = [{"role": "system", "content": system_prompt}]
-        
+async def load_or_create_chat(message_thread_id):
+        summary, saved_messages = await load_chat(thread_id=message_thread_id)
+        chat = [{"role": "system", "content": system_prompt}]       
         for msg in saved_messages:
-            if msg.get("role") == "system":
+            if msg.role == "system":
                 continue
-            chat.append({"role": msg["role"], "content": msg["content"]})
-
-        return chat, summary
-    else:
-        summary = "чат только создан, переписки еще не было."
-        chat = [{"role": "system", "content": system_prompt}]
-        return chat, summary
-
-async def save_history(chat, summary):
-    clean_history = [msg for msg in chat if msg.get("role") != "system"]
-    data = {
-        "summary": summary,
-        "history_data": clean_history
-    }
-    async with aiofiles.open(memory, "w", encoding="utf-8") as f:
-        content = json.dumps(data, ensure_ascii=False, indent=4)
-        await f.write(content)
+            chat.append({"role": msg.role, "content": msg.content})
+        return chat, summary.content if summary else ""
 
 def chat_to_text(chat):
     dialogue_text = ""
@@ -170,11 +146,18 @@ async def summarize3000(summary, chatobj):
         aisum += chunk
     return aisum
 
-async def conchecker(limit, summary, chat, thread_id):
-    message_count = len(chat) - 1 
-    if message_count > limit:
+def count_tokens(chat):
+    token_ids = tokenizer.apply_chat_template(chat, tokenize=True, add_generation_prompt=False)
+    return len(token_ids)
+def count_summary_tokens(summary):
+    return len(tokenizer.encode(summary)) if summary else 0
+
+async def conchecker(summary, chat, thread_id, last_id): 
+    total_tokens = count_tokens(chat) + count_summary_tokens(summary)
+    if total_tokens > CONTEXT_LIMIT:
         summary = await summarize3000(summary, chat)
-        await save_summary(thread_id=thread_id, content=summary)
+        last_message = last_id
+        await save_summary(thread_id=thread_id, content=summary, last_message_id=last_message)
         chat = [{"role": "system", "content": system_prompt}]
     return chat, summary
 
@@ -199,7 +182,7 @@ async def streamfrom(messages_list, allow_tools=True, status_callback=None, summ
             if status_callback:
                 await status_callback("думаю")
             request = {
-                "model": model_name,
+                "model": MODEL_NAME,
                 "messages": messages,
                 "stream": True
             }
@@ -364,22 +347,6 @@ def get_meta(message):
 async def start_message(message):
     await bot.send_message(message.chat.id, 'ехала', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
-@bot.message_handler(commands=['change_model'])
-async def change_model(message):
-    global model_name
-    if model_name == MODEL_NAME1:
-        model_name = MODEL_NAME2
-        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME2}', parse_mode="HTML", message_thread_id=message.message_thread_id)
-    else:
-        model_name = MODEL_NAME1
-        await bot.send_message(message.chat.id, f'Модель изменена на {MODEL_NAME1}', parse_mode="HTML", message_thread_id=message.message_thread_id)
-
-@bot.message_handler(commands=['clear'])
-async def clear_mem(message):
-    if os.path.exists(memory):
-        os.remove(memory)
-    await bot.send_message(message.chat.id, 'Память успешно стерта!', parse_mode="HTML", message_thread_id=message.message_thread_id)
-
 @bot.message_handler(commands=["delete_thread"])
 async def delete_threads(message):
     await bot.delete_forum_topic(message.chat.id, message.message_thread_id)
@@ -400,14 +367,15 @@ async def edit_thread(message):
 
 @bot.message_handler(func=lambda message: True)
 async def send_message(message):
-    chat, summary = await load_or_create_chat()
+    message_thread_id = message.message_thread_id
+    chat, summary = await load_or_create_chat(message_thread_id)
     chat_id = message.chat.id
     draft_id = message.chat.id
-    message_thread_id = message.message_thread_id
     
     chat.append({"role": "user", "content": message.text})
     metau = get_meta(message)
-    await save_message(thread_id=message_thread_id, content=message.text,role="user", meta=metau)
+    last_message_id = await save_message(thread_id=message_thread_id, content=message.text,role="user", meta=metau)
+    chat, summary = await conchecker(summary, chat, message_thread_id, last_message_id)
     async def status_callback(status_text):
         await update_status(chat_id, draft_id, status_text, message_thread_id=message_thread_id)
 
@@ -444,22 +412,23 @@ async def send_message(message):
 
     await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
-    await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
-    chat, summary = await conchecker(10, summary, chat, message_thread_id)
-    await save_history(chat, summary)
+    last_message_id = await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
 
 @bot.message_handler(content_types=['photo'])
 async def photo_answer(message):
-    chat, summary = await load_or_create_chat()
+    message_thread_id = message.message_thread_id
+    chat, summary = await load_or_create_chat(message_thread_id)
     chat_id = message.chat.id
     draft_id = message.chat.id
-    message_thread_id = message.message_thread_id
     caption = message.caption if message.caption else None
     photo_file = await bot.get_file(message.photo[-1].file_id)
     photo_bytes = await bot.download_file(photo_file.file_path)
     image_base64 = base64.b64encode(photo_bytes).decode("utf-8")
     image_url = f"data:image/jpeg;base64,{image_base64}"
     caption = message.caption or "Проанализируй это изображение."
+    metau = get_meta(message)
+    last_message_id = await save_message(thread_id=message_thread_id, content=caption,role="user", meta=metau)
+    chat, summary = await conchecker(summary, chat, message_thread_id, last_message_id)
     request_chat = chat + [{"role": "user", "content": [
         {
             "type": "text",
@@ -472,9 +441,6 @@ async def photo_answer(message):
             }
         }
     ]}]
-    metau = get_meta(message)
-    await save_message(thread_id=message_thread_id, content=caption,role="user", meta=metau)
-
     async def status_callback(status_text):
         await update_status(chat_id, draft_id, status_text,message_thread_id=message_thread_id)
     await status_callback("анализирую изображение")
@@ -516,20 +482,18 @@ async def photo_answer(message):
             "role": "assistant",
             "content": full_text
         })
-        await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
-        chat, summary = await conchecker(10, summary, chat, message_thread_id)
+        last_message_id = await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
 
-        await save_history(chat, summary)
     except Exception:
         traceback.print_exc()
         await bot.send_message(message.chat.id, 'ошибка при обработке изображения', parse_mode="HTML", message_thread_id=message.message_thread_id)
 
 @bot.message_handler(content_types=['voice'])
 async def voice_answer(message):
-    chat, summary = await load_or_create_chat()
+    message_thread_id = message.message_thread_id
+    chat, summary = await load_or_create_chat(message_thread_id)
     chat_id = message.chat.id
     draft_id = message.chat.id
-    message_thread_id = message.message_thread_id
     async def status_callback(status_text):
         await update_status(chat_id, draft_id, status_text,message_thread_id=message_thread_id)
     await status_callback("обрабатываю голосовое сообщение")
@@ -547,7 +511,8 @@ async def voice_answer(message):
 
     chat.append({"role": "user", "content": text})
     metau = get_meta(message)
-    await save_message(thread_id=message_thread_id, content=text,role="user", meta=metau)
+    last_message_id = await save_message(thread_id=message_thread_id, content=text,role="user", meta=metau)
+    chat, summary = await conchecker(summary, chat, message_thread_id, last_message_id)
 
     full_text = ""
     last = 0.0
@@ -566,14 +531,12 @@ async def voice_answer(message):
     clt = await clean_for_tts(full_text)
     await asyncio.to_thread(tts.gen, clt)
     voice_data = await read_voice_file()
-    await bot.send_voice(message.chat.id, voice_data)
+    await bot.send_voice(message.chat.id, voice_data, message_thread_id=message_thread_id)
 
     htext = format_text(full_text)
-    await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message.message_thread_id)
+    await bot.send_message(message.chat.id, htext, parse_mode="HTML", message_thread_id=message_thread_id)
     chat.append({"role": "assistant", "content": full_text})
-    await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
-    chat, summary = await conchecker(10, summary, chat, message_thread_id)
-    await save_history(chat, summary)
+    last_message_id = await save_message(thread_id=message_thread_id, content=full_text,role="assistant", meta=metaas)
 
 
 async def main():
